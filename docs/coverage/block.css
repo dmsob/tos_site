@@ -1,0 +1,126 @@
+nav .active-area{color:var(--cyan)}
+.coverage{color:var(--text);background:radial-gradient(ellipse at 85% 30%,#d8edff,transparent 63%),linear-gradient(110deg,#f3f8ff,#e7f0fc);padding-block:clamp(40px,4.1vw,74px)}
+.service-area{display:grid;grid-template-columns:45fr 55fr;gap:23px clamp(32px,3.5vw,58px);align-items:start}
+.where,.lookup,.map-panel{min-width:0}
+.where h1{font-size:clamp(42px,3.86vw,58px);line-height:1.07;letter-spacing:-.044em}
+.where h1 span{background:linear-gradient(105deg,#008fe8,#055afe);background-clip:text;color:transparent}
+.where>p{font-size:clamp(16px,1.23vw,18px);color:#516680;line-height:1.55;margin:18px 0 22px;max-width:500px}
+.areas,#streets,.area-name,.area-name span,.areas button,figcaption,figcaption span,figcaption a,.key{display:flex;align-items:center}
+.areas,#streets,.area-name{flex-wrap:wrap;gap:10px}
+.areas button,#streets button{border-radius:50px;font-size:15px;font-weight:700;min-height:43px;padding:9px 18px;letter-spacing:-.015em}
+.areas button{gap:9px;background:white;border:1px solid #d6e3f3;box-shadow:0 2px 4px #133f7704}
+.areas button:not(:first-child):before{content:'';display:block;width:9px;height:9px;background:#1abe93;border-radius:50%}
+.areas button .icon{color:#1265ee;font-size:14px}
+.areas button:hover,#streets button:hover{border-color:#71bbff}
+.areas [aria-pressed=true]{background:linear-gradient(108deg,#009de9,#0665f9);border-color:transparent;color:white;box-shadow:0 6px 15px #186bfb2e}
+.areas [aria-pressed=true]:not(:first-child):before{background:#70ffdc}
+.areas [aria-pressed=true] .icon{color:white}
+.area-card{border-radius:19px;box-shadow:0 7px 24px #0a478307;border:1px solid #dce6f4;border-left:4px solid #039df8;background:white;padding:22px 23px 24px}
+.area-name h2{font-size:clamp(20px,1.67vw,25px)}
+.area-name span{color:#087859;background:#e0f9ef;font-size:12px;font-weight:750;gap:5px;padding:5px 10px;border-radius:24px}
+.area-card p,.ask{color:#566a85;font-size:15px}
+.area-card p{margin:10px 0 16px}
+#streets{gap:8px}
+#streets button{font-size:14px;background:#eef4fb;padding:6px 13px;min-height:35px;color:#223c5e;border:1px solid #e3edf9}
+#streets button[aria-pressed=true]{border-color:#0695ff;background:#e3f3ff;color:#0054d6}
+.quick.check-house{margin:20px 0 12px;display:flex;flex-direction:row;align-items:center;padding:6px;border-radius:16px;max-width:none}
+.check-house label{padding:0 12px;gap:9px}
+.check-house input{height:42px;font-size:16px;line-height:1.3}
+.check-house input[name=house]{width:110px;border-left:1px solid #d7e3f1;border-radius:0;padding:0 12px;height:27px}
+.check-house .primary{margin:0;min-height:49px;gap:10px;padding:0 18px;border-radius:11px;font-size:15px}
+.ask{font-size:14px}
+.ask button{color:#0061dd;font-weight:700;border-bottom:1px solid #97c6ff}
+.ask button:hover{border-color:currentColor}
+.map-panel{grid-column:2;grid-row:1/3;align-self:stretch;border-radius:24px;box-shadow:0 16px 50px #1843741a,0 0 0 1px #2349700a;background:white;margin:0;overflow:hidden;display:flex;flex-direction:column}
+.atlas{flex:1;position:relative;isolation:isolate;min-height:430px}
+#atlas{position:absolute;z-index:0;inset:0;background:#e9eff4;color:#102345;font-family:inherit}
+.key,.expand,.recenter,.leaflet-control-zoom.leaflet-bar{position:absolute;z-index:500;background:white;color:#102445;box-shadow:0 2px 10px #0c2c5130;border-radius:12px;border:none}
+.key{top:18px;left:18px;gap:9px;padding:11px 14px;font-size:13px;font-weight:750;pointer-events:none}
+.key i{width:18px;height:14px;background:#afe2ff;border:2px solid #0a82ff;border-radius:4px}
+.expand,.recenter{display:grid;place-items:center;right:18px;width:42px;height:42px}
+.expand{top:18px}
+.recenter{top:calc(50% + 50px)}
+.expand[aria-pressed=false] svg+svg,.expand[aria-pressed=true] svg:first-child{display:none}
+#atlas .leaflet-top.leaflet-right{top:50%;right:18px;transform:translateY(-50%)}
+#atlas .leaflet-control-zoom{position:relative;overflow:hidden;margin:0;border:0}
+#atlas .leaflet-control-zoom a{width:42px;height:42px;line-height:40px;border-color:#e0ebf5;font:500 25px/41px Arial;color:#102445}
+.expand:hover,.recenter:hover,#atlas .leaflet-control-zoom a:hover{background:#eef7ff;color:#006beb}
+#atlas .leaflet-control-attribution{font:10px/1.6 Arial;background:#fffe}
+#atlas .leaflet-control-attribution a{color:#39536a}
+.has-road .area-pin{display:none}
+.area-pin{display:flex;align-items:center;flex-direction:column;filter:drop-shadow(0 3px 6px #00367038)}
+.area-pin div{flex:none;width:41px;height:41px;border:3px solid white;border-radius:50% 50% 4px;transform:rotate(45deg);background:linear-gradient(120deg,#06acff,#0454f4);display:grid;place-items:center}
+.area-pin svg{color:white;transform:rotate(-45deg);width:24px;height:24px;stroke-width:2.5}
+.area-pin span{white-space:nowrap;background:white;margin-top:12px;color:#0d2d53;font-weight:800;font-size:13px;border-radius:8px;padding:5px 10px}
+figcaption{padding:20px 22px;gap:20px;justify-content:space-between;font-size:14px;color:#536582}
+figcaption span{gap:11px;max-width:375px}
+figcaption span .icon{font-size:18px;color:#0a7ffa}
+figcaption a{white-space:nowrap;color:#0061dd;gap:3px;font-weight:700}
+figcaption a .icon{transform:rotate(-45deg)}
+body:has(.expanded){overflow:hidden}
+.map-panel.expanded{position:fixed;inset:0;z-index:1200;border-radius:0}
+.content{border-radius:0;display:flow-root}
+#plans{margin-top:0;padding-top:54px}
+@media(max-width:1200px){
+ .service-area{width:92%;grid-template-columns:47fr 53fr;gap:19px 26px}
+ .areas button{font-size:14px;padding-inline:14px}
+ .area-card{padding:20px 18px}
+ .check-house .primary{padding:0 14px}
+ .check-house input[name=house]{width:92px}
+ figcaption{font-size:13px;padding:16px;gap:12px}
+}
+@media(max-width:930px){
+ .service-area{grid-template-columns:1fr;max-width:680px}
+ .map-panel{grid-row:auto;grid-column:auto}
+ .atlas{min-height:0;height:clamp(340px,70vw,490px);flex-basis:auto}
+ .where h1{font-size:42px}
+ .where h1 br{display:none}
+ .where h1 span:before{content:" "}
+ .where>p{max-width:600px;margin:13px 0 18px}
+ .coverage{padding-block:34px}
+ .areas{max-width:530px}
+}
+@media(max-width:700px){
+ .quick.check-house{background:white;border:1px solid #d4e0f3;box-shadow:0 6px 22px #2447750d}
+ .quick.check-house label{border:none}
+ .quick.check-house input{min-height:0}
+ .quick.check-house label:focus-within{outline:none}
+ .quick.check-house:focus-within{outline:2px solid #199aff}
+}
+@media(max-width:620px){
+ .where h1{font-size:37px}
+ .where h1 br{display:block}
+ .where h1 span:before{content:none}
+ .where>p{font-size:15px}
+ .areas{display:grid;grid-template-columns:auto 1fr;gap:8px;justify-items:start;width:fit-content}
+ .areas button{font-size:13px;min-height:41px;padding:8px 12px;gap:7px;justify-content:center;width:100%}
+ .areas button:not(:first-child):before{width:7px;height:7px}
+ .area-name span{font-size:11px;padding:5px 8px}
+ .area-name{gap:7px}
+ .area-card{padding:17px 15px}
+ .area-card p{font-size:14px}
+ #streets button{padding:6px 10px;font-size:13px}
+ .map-panel{border-radius:17px}
+ .key{top:12px;left:12px;font-size:12px;padding:9px 11px}
+ .expand,.recenter,#atlas .leaflet-top.leaflet-right{right:12px}
+ .expand{top:12px}
+ .expand,.recenter,#atlas .leaflet-control-zoom a{width:36px;height:36px;line-height:36px}
+ .area-pin span{font-size:11px;padding:4px 6px}
+ .area-pin:not(.single) span{white-space:normal;min-width:82px;text-align:center;line-height:1.2}
+ figcaption{font-size:12px;display:block;padding:13px 15px}
+ figcaption a{margin:6px 0 0 34px}
+ .quick.check-house{display:grid;grid-template-columns:1fr auto;gap:7px 0;padding:8px;margin-top:14px}
+ .quick.check-house label{padding:0 7px;height:44px}
+ .quick.check-house input{height:38px}
+ .quick.check-house input[name=house]{height:26px}
+ .check-house .primary{grid-column:1/3;width:100%}
+ .ask{text-align:center}
+}
+@media(max-width:365px){
+ .areas button{font-size:12px;padding-inline:7px;gap:5px}
+ .area-name h2{font-size:18px}
+ .where h1{font-size:34px}
+ .area-pin:not(.single) span{font-size:10px}
+}
+
+#atlas .road-label{border-radius:8px;border:none;color:#064db4;font:800 13px Manrope,Arial,sans-serif;padding:6px 10px}

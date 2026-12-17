@@ -3,6 +3,7 @@ require __DIR__.'/../plans.php';
 require __DIR__.'/../icons.php';
 $night = ($_GET['v'] ?? 'a') === 'b';
 $demo = demo();
+$coverage = $demo && ($_GET['v'] ?? '') === 'c';
 $plans = plans();
 function brand() { ?>
 <a class="brand" href="#top" aria-label="ТольяттиОптикСтрой, в начало страницы"><img src="assets/logo.svg" alt="" width="54" height="47">ТольяттиОптикСтрой</a>
@@ -23,22 +24,33 @@ function addressForm(){ ?>
 <meta name="description" content="Подключение оптоволоконного интернета в частном секторе Тольятти. Безлимитные тарифы от 50 до 200 Мбит/с, пакеты с ТВ. Оставьте заявку на проверку адреса.">
 <link rel="icon" href="assets/logo.svg">
 <link rel="preload" href="assets/manrope.ttf" as="font" crossorigin>
-<link rel="preload" href="assets/house.webp" as="image">
+<?php if (!$coverage): ?><link rel="preload" href="assets/house.webp" as="image">
+<?php endif ?>
 <link rel="stylesheet" href="style.css?v=5">
 <script src="app.js?v=5" defer></script>
 <?php if ($demo): ?><script src="demo.js?v=5" defer></script><?php endif ?>
+<?php if ($coverage): ?>
+<link rel="stylesheet" href="coverage/leaflet.css">
+<link rel="stylesheet" href="coverage/block.css">
+<script src="coverage/leaflet.js" defer></script>
+<script src="coverage/city.js" defer></script>
+<script src="coverage/zones.js" defer></script>
+<script src="coverage/atlas.js" defer></script>
+<script src="coverage/block.js" defer></script>
+<?php endif ?>
 </head>
 <body id="top">
 <header>
  <div class="wrap bar">
  <?php brand() ?>
- <nav id="nav"><a href="#plans">Тарифы</a><a href="#steps">Подключение</a><a href="#fiber">Почему оптика</a><a href="#reviews">Отзывы</a><a href="#payment">Оплата</a><a href="#help">Поддержка</a><a href="#contacts">Контакты</a></nav>
+ <nav id="nav"><?php if ($coverage): ?><a href="#address" class="active-area">Покрытие</a><?php endif ?><a href="#plans">Тарифы</a><a href="#steps">Подключение</a><?php if (!$coverage): ?><a href="#fiber">Почему оптика</a><?php endif ?><a href="#reviews">Отзывы</a><a href="#payment">Оплата</a><a href="#help">Поддержка</a><a href="#contacts">Контакты</a></nav>
  <a class="call" href="tel:+78002225269" aria-label="Позвонить 8 800 222-52-69"><?=icon('phone')?><span>8 800 222-52-69</span></a>
  <button class="outline" data-order>Оставить заявку</button>
  <button class="menu" aria-label="Меню" aria-controls="nav" aria-expanded="false"><?=icon('menu')?><?=icon('close')?></button>
  </div>
 </header>
 <main>
+<?php if ($coverage): require __DIR__.'/coverage/block.php'; else: ?>
 <section class="hero">
  <div class="scene">
   <div class="wrap hero-inner">
@@ -59,9 +71,10 @@ function addressForm(){ ?>
   <?php endforeach ?>
  </div>
 </section>
+<?php endif ?>
 <div class="content">
 <div class="wrap">
-<?php if(!$night): ?>
+<?php if(!$night && !$coverage): ?>
 <section id="address" class="address">
  <div><h2>Проверьте возможность подключения</h2>
  <p>Укажите адрес, и мы уточним, можно ли подключить ваш дом.</p>

@@ -27,7 +27,11 @@ start = js.index('    const response = await fetch')
 end = js.index('    if (!response.ok')
 js = js[:start] + '    const response = {ok:true};\n    const data = {demo:true,ok:true};\n' + js[end:]
 (dest/'app.js').write_text(js, encoding='utf-8')
-for v in ['a','b']:
+(dest/'coverage').mkdir(exist_ok=True)
+for asset in Path('public/coverage').iterdir():
+    if asset.suffix in ('.js','.css','.txt','.md'):
+        copyfile(asset,dest/'coverage'/asset.name)
+for v in ['a','b','c']:
     php = os.getenv('PHP_BIN','php')
     html = subprocess.check_output([php,'-r',f'$_GET["v"]="{v}"; require "public/index.php";']).decode()
     if 'Демо-режим' not in html:
@@ -39,4 +43,6 @@ for v in ['a','b']:
         html=html.replace(f'assets/lic{i}.jpg',f'https://tltopticstroy.ru/doc/{i}.jpg')
     for file, title in [('consent','Согласие на обработку персональных данных'),('privacy','Политика обработки персональных данных')]:
         html=html.replace('assets/'+file+'.pdf','https://tltopticstroy.ru/'+quote(title)+'.pdf')
+    if v=='c':
+        html = re.sub(r'<title>.*?</title>', '<title>Карта покрытия в Тольятти — ТольяттиОптикСтрой</title>',html)
     write(v+'.html',html)
