@@ -24,7 +24,7 @@ function addressForm(){ ?>
 <link rel="icon" href="assets/logo.svg">
 <link rel="preload" href="assets/manrope.ttf" as="font" crossorigin>
 <link rel="preload" href="assets/house.webp" as="image">
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="style.css?v=4">
 <script src="app.js" defer></script>
 </head>
 <body id="top">
