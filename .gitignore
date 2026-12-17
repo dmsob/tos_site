@@ -1,0 +1,8 @@
+config.php
+private/
+*.sqlite*
+.env
+.env.*
+*.log
+*.key
+.DS_Store

@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="740" height="362" viewBox="0 0 740 362">
+<defs>
+ <pattern id="house" width="36" height="28" patternUnits="userSpaceOnUse">
+  <path fill="#d6e0f0" d="M6 5h10v8H6zM3 17h6v4H3zM23 12h10v11H23z"/>
+  <path d="M0 0H36M18 0V28" stroke="#e0e9f5"/>
+ </pattern>
+ <pattern id="blocks" width="300" height="200" patternUnits="userSpaceOnUse"><rect width="300" height="200" fill="#ebf2fb"/><rect width="300" height="200" fill="url(#house)"/></pattern>
+ <path id="streets" d="M-70 135H225M425 135H800M-60 332H800M24 -66V380M121 -66V380M225 -66V380M441 -66V380M535 -66V380M632 -66V380M723 -66V380"/>
+ <path id="major" d="M-70 50H800M-60 231H800M334 -90V456"/>
+</defs>
+<g transform="rotate(-10 370 181)">
+ <rect x="-60" y="-80" width="900" height="530" fill="url(#blocks)"/>
+ <path fill="#c4e9dc" d="M314 -82h39v540h-39zM121 50h104v85H121zM536 231h96v101h-96z"/>
+ <use href="#streets" stroke="#d7e1f0" stroke-width="14"/><use href="#streets" stroke="white" stroke-width="11"/>
+ <use href="#major" stroke="#ccdbea" stroke-width="24"/><use href="#major" stroke="white" stroke-width="21"/>
+ <path d="M334 -90V460" stroke="#f9e2a0" stroke-width="11"/>
+ <rect x="353" y="160" width="34" height="42" rx="4" fill="#96c4ff"/>
+ <g font-family="Arial,sans-serif" font-size="13" text-anchor="middle" fill="#52688a">
+  <text x="223" y="54">ул. Мичурина</text><text x="505" y="235">ул. Кирова</text>
+  <text transform="translate(330 132) rotate(90)" paint-order="stroke" stroke="white" stroke-width="4">ул. Герцена</text>
+  <g font-size="11" fill="#70829e">
+   <text transform="translate(222 142) rotate(90)">ул. Марии Ульяновой</text>
+   <text transform="translate(438 138) rotate(90)">Урожайный пр-д</text>
+   <text transform="translate(532 142) rotate(90)">ул. Уральская</text>
+   <text transform="translate(118 176) rotate(90)">ул. Минская</text>
+   <text transform="translate(629 129) rotate(90)">Бородинский пр-д</text>
+  </g>
+ </g>
+</g>
+<circle cx="370" cy="181" r="40" fill="#087afa" opacity=".11"/><circle cx="370" cy="181" r="23" fill="#087afa" opacity=".22"/>
+<path fill="#036dff" stroke="white" stroke-width="3" d="M370 182s-24-23-24-40a24 24 0 1 1 48 0c0 17-24 40-24 40Z"/>
+<circle fill="white" cx="370" cy="142" r="9"/>
+<rect x="299" y="194" width="142" height="33" rx="12" fill="#082957"/>
+<text x="370" y="216" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" font-weight="bold" fill="white">Герцена, 62</text>
+</svg>

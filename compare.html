@@ -1,0 +1,30 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ТольяттиОптикСтрой · Выбор дизайна</title>
+<style>
+@font-face{font-family:Manrope;src:url(public/assets/manrope.ttf)}*{box-sizing:border-box}
+body{margin:0;font:500 16px/1.55 Manrope,Arial,sans-serif;background:#edf3fb;color:#03142d}
+main{width:min(95%,1680px);margin:auto;padding:36px 0}
+header,nav{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+h1,h2,p{margin:0;letter-spacing:-.035em}h1{font-size:clamp(25px,3vw,44px)}p{color:#495c76;letter-spacing:0}
+h2{font-size:clamp(19px,1.8vw,28px);margin-bottom:5px}
+#both{display:grid;grid-template-columns:1fr 1fr;gap:2vw;margin-top:32px}
+article{min-width:0}img{display:block;width:100%;margin:20px auto 0;border-radius:15px;border:1px solid #dae5f5;box-shadow:0 12px 30px #061d3921}
+button{font:inherit;background:#fff;color:inherit;cursor:pointer;border:none}button,a.open{padding:12px 20px;border-radius:14px;font-size:15px;font-weight:750}
+a{color:#0566dd;text-decoration:none}a:hover{text-decoration:underline}
+a.open,button[aria-pressed=true]{background:#0669f4;color:white}.phone img{max-width:420px}
+@media(max-width:760px){#both{grid-template-columns:1fr;gap:32px}header,article{padding-inline:8px}nav{margin-top:8px}article img{max-height:70vh;object-fit:cover;object-position:top}p{font-size:14px}}
+</style>
+<main><header><div><h1>ТольяттиОптикСтрой</h1><p>Выберите макет, чтобы открыть интерактивную версию.</p></div>
+<nav><button aria-pressed="true">Компьютер</button><button aria-pressed="false">Телефон</button></nav></header>
+<div id="both">
+<article><h2>А · Светлые разделы</h2><p>На первом экране можно перейти к тарифам или проверке адреса. <a href="А.html">Открыть А →</a></p><a href="А.html"><img src="screens/a1440.jpg" alt="Лендинг А"></a></article>
+<article><h2>Б · Тёмная тема</h2><p>Адрес можно ввести сразу под заголовком. <a href="Б.html">Открыть Б →</a></p><a href="Б.html"><img src="screens/b1440.jpg" alt="Лендинг Б"></a></article>
+</div></main>
+<script>
+const buttons=document.querySelectorAll('button');
+buttons.forEach((b,i)=>b.onclick=()=>{
+ buttons.forEach(t=>t.setAttribute('aria-pressed',String(t===b)));
+ document.body.classList.toggle('phone',i===1);
+ document.querySelectorAll('img').forEach((im,j)=>{im.src='screens/'+(j?'b':'a')+(i?'390':'1440')+'.jpg'});
+});
+</script></html>

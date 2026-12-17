@@ -1,0 +1,42 @@
+"""Build a static, non-submitting preview using Python 3 and the PHP CLI."""
+from pathlib import Path
+from urllib.parse import quote
+from shutil import copyfile
+import os
+import subprocess
+import re
+
+os.chdir(Path(__file__).resolve().parent)
+dest = Path('docs')
+(dest / 'assets').mkdir(exist_ok=True,parents=True)
+for asset in ['logo.svg','house.webp','pin.webp','office.svg','manrope.ttf','OFL.txt']:
+    copyfile(Path('public/assets')/asset, dest/'assets'/asset)
+copyfile('public/style.css',dest/'style.css')
+(dest/'.nojekyll').touch()
+
+def write(name,html):
+    html=html.replace('<meta charset="utf-8">','<meta charset="utf-8"><meta name="robots" content="noindex,nofollow">')
+    (dest/name).write_text(html,encoding='utf-8')
+
+compare = Path('compare.html').read_text().replace('public/assets/','assets/')
+compare = compare.replace('А.html','a.html').replace('Б.html','b.html')
+write('index.html',compare)
+js = Path('public/app.js').read_text()
+start = js.index('    const response = await fetch')
+end = js.index('    if (!response.ok')
+js = js[:start] + '    const response = {ok:true};\n    const data = {demo:true,ok:true};\n' + js[end:]
+js = js.replace('Сервер проверил данные в тестовом режиме. Письмо оператору не отправлялось.', 'Данные проверены в браузере. В демоверсии отправка отключена.')
+(dest/'app.js').write_text(js, encoding='utf-8')
+for v in ['a','b']:
+    php = os.getenv('PHP_BIN','php')
+    html = subprocess.check_output([php,'-r',f'$_GET["v"]="{v}"; require "public/index.php";']).decode()
+    if 'Демо-режим' not in html:
+        raise RuntimeError('Build only from a clean checkout without a live config.php.')
+    html=html.replace('action="request.php"','action="#" onsubmit="return false"').replace('<form class="quick">','<form class="quick" method="post" onsubmit="return false">')
+    html=html.replace('<head>',"""<head>
+<meta http-equiv="Content-Security-Policy" content="form-action 'none'; connect-src 'none'">""")
+    for i in range(1,4):
+        html=html.replace(f'assets/lic{i}.jpg',f'https://tltopticstroy.ru/doc/{i}.jpg')
+    for file, title in [('consent','Согласие на обработку персональных данных'),('privacy','Политика обработки персональных данных')]:
+        html=html.replace('assets/'+file+'.pdf','https://tltopticstroy.ru/'+quote(title)+'.pdf')
+    write(v+'.html',html)
