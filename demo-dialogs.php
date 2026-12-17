@@ -1,7 +1,7 @@
 <dialog id="logos" class="preview-dialog" aria-labelledby="logos-title">
  <button class="close" type="button" aria-label="Закрыть"><?=icon('close')?></button>
  <h2 id="logos-title">Варианты логотипа</h2>
- <p>Выбор сохранится в этом браузере для всех трёх вариантов сайта.</p>
+ <p>Выбор сохранится в этом браузере для всех <?=$gigabit?'четырёх':'трёх'?> вариантов сайта.</p>
  <div class="logo-grid">
  <?php foreach (['logo'=>'Сигнал','wave'=>'Оптическая волна','home'=>'Дом и волокно','shield'=>'Монограмма «ТОС»'] as $key=>$title): ?>
   <button type="button" data-logo="<?=$key?>" aria-pressed="false">

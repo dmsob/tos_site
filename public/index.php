@@ -1,8 +1,9 @@
 <?php
 require __DIR__.'/../plans.php';
 require __DIR__.'/../icons.php';
-$night = ($_GET['v'] ?? 'a') === 'b';
 $demo = demo();
+$gigabit = $demo && ($_GET['v'] ?? '') === 'd';
+$night = $gigabit || ($_GET['v'] ?? 'a') === 'b';
 $coverage = $demo && ($_GET['v'] ?? '') === 'c';
 $plans = plans();
 $speeds = array_column($plans, 'speed');
@@ -17,15 +18,17 @@ function brand(bool $demo) { ?>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#03142c">
-<title>Интернет в частный дом в Тольятти от <?=$minPrice?> ₽/мес — ТольяттиОптикСтрой</title>
-<meta name="description" content="Подключение оптоволоконного интернета в частном секторе Тольятти. Безлимитные тарифы от <?=min($speeds)?> до <?=$maxSpeed?> Мбит/с. Оставьте заявку на подключение.">
+<title><?=$gigabit ? "До 1 Гбит/с по согласованию · " : ""?>Интернет в частный дом в Тольятти от <?=$minPrice?> ₽/мес — ТольяттиОптикСтрой</title>
+<meta name="description" content="Подключение оптоволоконного интернета в частном секторе Тольятти. Безлимитные тарифы от <?=min($speeds)?> до <?=$maxSpeed?> Мбит/с. <?=$gigabit ? 'До 1000 Мбит/с на индивидуальных условиях.' : 'Оставьте заявку на подключение.'?>">
 <link rel="icon" href="assets/bird.svg">
 <link rel="preload" href="assets/manrope.ttf" as="font" crossorigin>
 <?php if (!$coverage): ?><link rel="preload" href="assets/house.webp" as="image">
 <?php endif ?>
 <link rel="stylesheet" href="style.css?v=11">
+<?php if ($gigabit): ?><link rel="stylesheet" href="gigabit/banner.css">
+<?php endif ?>
 <script src="app.js?v=10" defer></script>
-<?php if ($demo): ?><script src="demo.js?v=11" defer></script><?php endif ?>
+<?php if ($demo): ?><script src="demo.js?v=<?=$gigabit ? 12 : 11?>" defer></script><?php endif ?>
 <?php if ($coverage): ?>
 <link rel="stylesheet" href="coverage/leaflet.css">
 <link rel="stylesheet" href="coverage/block.css?v=10">
@@ -79,7 +82,11 @@ function brand(bool $demo) { ?>
  </div>
  <div class="wrap features">
   <?php foreach([['speed',"До $maxSpeed Мбит/с",'Скорость интернета'],['infinity','Безлимит','На всех тарифах'],['home','Оптоволокно','Прямо в дом'],['support','Поддержка','В Тольятти']] as [$ic,$title,$sub]): ?>
+<?php if ($gigabit && $ic === 'speed'): ?>
+  <div class="gigabit-feature"><?=icon('speed')?><button type="button" data-order="gigabit" aria-haspopup="dialog"><b>До 1 Гбит/с <?=icon('arrow')?></b><small>По согласованию</small></button></div>
+  <?php else: ?>
   <div><?=icon($ic)?><div><b><?=$title?></b><small><?=$sub?></small></div></div>
+<?php endif ?>
   <?php endforeach ?>
  </div>
 </section>
@@ -101,6 +108,7 @@ function brand(bool $demo) { ?>
   </article>
  <?php endforeach ?>
  </div>
+<?php if ($gigabit) require __DIR__.'/gigabit/banner.php'; ?>
 </section>
 <section id="steps" class="section steps">
  <h2>Как подключить интернет</h2>
@@ -182,13 +190,18 @@ function brand(bool $demo) { ?>
  <div id="entry">
  <h2 id="order-title">Заявка на подключение</h2>
  <p>Проверим адрес и позвоним вам, чтобы обсудить стоимость и сроки подключения.</p>
+<?php if ($gigabit): ?>
+ <p class="gigabit-note">Уточним, доступна ли скорость до&nbsp;1000&nbsp;Мбит/с по вашему адресу. Стоимость согласуем по телефону.</p>
+<?php endif ?>
  <?php if($demo): ?><div class="demo">Демо-режим. Введите тестовые данные. Заявка останется в этой вкладке. Оператор её не получит.</div><?php endif ?>
  <form id="lead" action="request.php" method="post">
   <label>Имя <span class="optional">(необязательно)</span><input name="client" maxlength="60" autocomplete="given-name" placeholder="Как к вам обращаться"></label>
   <label>Адрес подключения<input name="address" required minlength="3" maxlength="160" autocomplete="street-address" placeholder="Улица и номер дома"></label>
   <label>Телефон<input name="phone" type="tel" autocomplete="tel" maxlength="25" required placeholder="+7 (___) ___-__-__"></label>
-  <label>Тариф<select name="plan"><option value="">Нужна помощь с выбором</option>
-  <?php foreach($plans as $id=>$plan): ?><option value="<?=$id?>" data-name="<?=$plan['name']?>" data-speed="<?=$plan['speed']?>" data-price="<?=$plan['price']?>"><?=$plan['name']?> · <?=$plan['speed']?> Мбит/с · <?=$plan['price']?> ₽</option><?php endforeach ?></select></label>
+  <label><?=$gigabit?'Вариант подключения':'Тариф'?><select name="plan"><option value="">Нужна помощь с выбором</option>
+  <?php foreach($plans as $id=>$plan): ?><option value="<?=$id?>" data-name="<?=$plan['name']?>" data-speed="<?=$plan['speed']?>" data-price="<?=$plan['price']?>"><?=$plan['name']?> · <?=$plan['speed']?> Мбит/с · <?=$plan['price']?> ₽</option><?php endforeach ?><?php if ($gigabit): ?>
+  <option value="gigabit" data-name="По согласованию" data-speed="1000">До 1 Гбит/с · по согласованию</option>
+  <?php endif ?></select></label>
   <label class="trap" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
   <div class="consent">
    <label class="agree">

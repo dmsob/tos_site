@@ -79,7 +79,9 @@
       addLine(article,'small',row.id+' · '+row.date);
       addLine(article,'b',[row.client,row.phone].filter(Boolean).join(' · '));
       addLine(article,'div',row.address);
-      addLine(article,'div',row.speed ? row.plan+' · '+row.speed+' Мбит/с · '+row.price+' ₽/мес' : row.plan);
+      const details = row.price ? row.plan+' · '+row.speed+' Мбит/с · '+row.price+' ₽/мес'
+                    : row.speed ? 'До '+row.speed+' Мбит/с · '+row.plan : row.plan;
+      addLine(article,'div',details);
       list.append(article);
     }
   }

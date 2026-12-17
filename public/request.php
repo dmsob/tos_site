@@ -38,7 +38,7 @@ $phone = preg_replace('/[^0-9]/','',$raw);
 if (!preg_match('/^[+0-9() -]{10,25}$/D',$raw) || !preg_match('/^(?:[78])?[3489][0-9]{9}$/D',$phone)) {
     reply(422, ['error'=>'Проверьте номер телефона.']);
 }
-if ($plan !== '' && !isset($plans[$plan])) reply(422,['error'=>'Проверьте тариф.']);
+if ($plan !== '' && !isset($plans[$plan]) && !($plan === 'gigabit' && demo())) reply(422,['error'=>'Проверьте тариф.']);
 if (field('consent') !== 'yes') reply(422,['error'=>'Для заявки нужно согласие на обработку данных.']);
 
 if (demo()) reply(200,['ok'=>true,'demo'=>true]);
