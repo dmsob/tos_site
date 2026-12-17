@@ -128,7 +128,6 @@ iframe{border:none;height:100%;width:100%;min-height:335px;background:var(--tint
 .registry span+span{color:var(--cyan);font-size:14px;font-weight:600}
 .registry .icon{transform:rotate(-45deg);width:16px}
 .registry:hover span+span{text-decoration:underline;text-underline-offset:4px}
-.scans{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:14px;color:#bdcfe8}
 .foot-row+.foot-row{border-top:1px solid #bfdaff2b;font-size:14px;color:#bdcfe8;padding-block:22px}
 .night .content{border-radius:0}
 .night h1{font-size:clamp(48px,4.2vw,61px)}
@@ -280,7 +279,6 @@ dialog .primary{width:100%;min-height:50px}
  iframe{min-height:275px}
  .foot-row{align-items:flex-start;flex-direction:column;padding-block:26px;gap:20px}
  .docs{font-size:14px}
- .scans{column-gap:14px;font-size:13px}
  .foot-row+.foot-row{font-size:13px;gap:9px}
  dialog{padding:34px 22px 22px}
  dialog h2{font-size:23px}

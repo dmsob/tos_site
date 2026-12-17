@@ -39,8 +39,6 @@ for v in ['a','b','c']:
     html=html.replace('action="request.php"','action="#" onsubmit="return false"').replace('<form class="quick">','<form class="quick" method="post" onsubmit="return false">')
     html=html.replace('<head>',"""<head>
 <meta http-equiv="Content-Security-Policy" content="form-action 'none'; connect-src 'none'">""")
-    for i in range(1,4):
-        html=html.replace(f'assets/lic{i}.jpg',f'https://tltopticstroy.ru/doc/{i}.jpg')
     for file, title in [('consent','Согласие на обработку персональных данных'),('privacy','Политика обработки персональных данных')]:
         html=html.replace('assets/'+file+'.pdf','https://tltopticstroy.ru/'+quote(title)+'.pdf')
     if v=='c':

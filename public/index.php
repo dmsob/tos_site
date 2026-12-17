@@ -173,11 +173,6 @@ function addressForm(){ ?>
     <span>Лицензия № Л030-00114-77/00070385</span>
     <span>Реестр Роскомнадзора <?=icon('arrow')?></span>
    </a>
-   <div class="scans">
-    <?php for($i=1;$i<=3;$i++): ?>
-    <a href="assets/lic<?=$i?>.jpg" target="_blank" rel="noopener">Лицензия <?=$i?></a>
-    <?php endfor ?>
-   </div>
   </div>
   <button class="outline" data-order>Оставить заявку</button>
  </div>
