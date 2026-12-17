@@ -6,35 +6,35 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#03142c">
 <title>Карта покрытия в Тольятти — ТольяттиОптикСтрой</title>
-<meta name="description" content="Подключение оптоволоконного интернета в частном секторе Тольятти. Безлимитные тарифы от 100 до 400 Мбит/с. Оставьте заявку на проверку адреса.">
+<meta name="description" content="Подключение оптоволоконного интернета в частном секторе Тольятти. Безлимитные тарифы от 100 до 400 Мбит/с. Оставьте заявку на подключение.">
 <link rel="icon" href="assets/logo.svg">
 <link rel="preload" href="assets/manrope.ttf" as="font" crossorigin>
-<link rel="stylesheet" href="style.css?v=9">
-<script src="app.js?v=9" defer></script>
+<link rel="stylesheet" href="style.css?v=10">
+<script src="app.js?v=10" defer></script>
 <script src="demo.js?v=5" defer></script><link rel="stylesheet" href="coverage/leaflet.css">
-<link rel="stylesheet" href="coverage/block.css">
+<link rel="stylesheet" href="coverage/block.css?v=10">
 <script src="coverage/leaflet.js" defer></script>
 <script src="coverage/city.js" defer></script>
 <script src="coverage/zones.js" defer></script>
 <script src="coverage/atlas.js" defer></script>
-<script src="coverage/block.js" defer></script>
+<script src="coverage/block.js?v=10" defer></script>
 </head>
 <body id="top">
 <header>
  <div class="wrap bar">
  <a class="brand" href="#top" aria-label="ТольяттиОптикСтрой, в начало страницы"><img src="assets/logo.svg" alt="" width="54" height="47">ТольяттиОптикСтрой</a>
- <nav id="nav"><a href="#address" class="active-area">Покрытие</a><a href="#plans">Тарифы</a><a href="#steps">Подключение</a><a href="#reviews">Отзывы</a><a href="#payment">Оплата</a><a href="#help">Поддержка</a><a href="#contacts">Контакты</a></nav>
+ <nav id="nav"><a href="#coverage" class="active-area">Покрытие</a><a href="#plans">Тарифы</a><a href="#steps">Подключение</a><a href="#reviews">Отзывы</a><a href="#payment">Оплата</a><a href="#help">Поддержка</a><a href="#contacts">Контакты</a></nav>
  <a class="call" href="tel:+78002225269" aria-label="Позвонить 8 800 222-52-69"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path fill="currentColor" stroke="none" d="M6 2.5c.7 0 1.1.2 1.5 1l2 4c.3.7.1 1.2-.4 1.8l-1.6 1.6a16 16 0 0 0 5.8 5.8l1.7-1.8c.5-.5 1-.6 1.7-.3l4 2c.7.4.9.9.8 1.6l-.5 2.5c-.2.9-.9 1.3-1.8 1.3C11 21.9 2 12.8 2 4.8 2 4 2.4 3.3 3.3 3z"/></svg><span>8 800 222-52-69</span></a>
  <button class="outline" data-order>Оставить заявку</button>
  <button class="menu" aria-label="Меню" aria-controls="nav" aria-expanded="false"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M3 5h18M3 12h18M3 19h18"/></svg><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
  </div>
 </header>
 <main>
-<section id="address" class="coverage" aria-labelledby="coverage-title">
+<section id="coverage" class="coverage" aria-labelledby="coverage-title">
  <div class="wrap service-area">
   <div class="where">
    <h1 id="coverage-title">Зона покрытия<br><span>в Тольятти</span></h1>
-   <p>Выберите район, чтобы увидеть зону покрытия и проверить адрес вашего дома.</p>
+   <p>Выберите район, чтобы увидеть границы сети и список улиц.</p>
    <div class="areas" role="group" aria-label="Показать на карте">
     <button type="button" data-zone="all" aria-pressed="false"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M3 5l6-2 6 2 6-2v16l-6 2-6-2-6 2zM9 3v16m6-14v16"/></svg>Все районы</button>
    </div>
@@ -57,17 +57,13 @@
   <div class="lookup">
    <div class="area-card">
     <div class="area-name"><h2 id="district" aria-live="polite"></h2><span><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M2 8a16 16 0 0 1 20 0M5 12a11 11 0 0 1 14 0M8.5 16a5.5 5.5 0 0 1 7 0M12 20h.01"/></svg>Оптоволокно</span></div>
-    <p>Выберите улицу или введите её название ниже.</p>
+    <p>Нажмите на улицу, чтобы увидеть её на карте.</p>
     <div id="streets" role="group" aria-label="Примеры улиц"></div>
    </div>
-   <form class="quick check-house" method="post" action="#" autocomplete="off">
-    <input type="hidden" name="address">
-    <label><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M20 10c0 5.6-8 12-8 12S4 15.6 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></svg><input name="street" list="roads" aria-label="Улица" placeholder="Улица" maxlength="95" required></label>
-    <datalist id="roads"></datalist>
-    <input name="house" aria-label="Номер дома" placeholder="№ дома" pattern=".*[0-9].*" title="Введите номер дома" maxlength="16" required>
-    <button type="submit" class="primary">Проверить <svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
-   </form>
-   <p class="ask">Нет вашей улицы? <button type="button" class="manual">Оставьте заявку</button> на проверку адреса.</p>
+   <div class="actions">
+    <button type="button" class="primary" data-order>Оставить заявку <svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+    <a class="more" href="#plans">Выбрать тариф <svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a>
+   </div>
   </div>
  </div>
 </section>

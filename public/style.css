@@ -16,7 +16,7 @@ h1,h2,h3{font-weight:800;line-height:1.16;letter-spacing:-.038em}
 h2{font-size:clamp(32px,2.85vw,44px)}
 h3{font-size:22px;letter-spacing:-.025em}
 .wrap{width:min(87.6%,var(--content-width));margin-inline:auto}
-.primary,.outline,.more,.call,.brand,.link,.actions,.bar,nav,.foot-row,.docs,.quick,.quick label,.features>div,.included,.contacts p,summary{display:flex;align-items:center}
+.primary,.outline,.more,.call,.brand,.link,.actions,.bar,nav,.foot-row,.docs,.features>div,.included,.contacts p,summary{display:flex;align-items:center}
 .primary,.outline,.more{justify-content:center;font-weight:750;gap:14px;white-space:nowrap}
 .primary,.outline{border-radius:14px;min-height:56px;padding:0 27px}
 .primary{color:white;background:linear-gradient(116deg,#009ff9,#0665f9);box-shadow:inset 0 1px 1px #ffffff45,0 6px 18px #006dff24}
@@ -65,17 +65,7 @@ em{font-style:normal;color:#23c4ff;background:linear-gradient(95deg,#5adeff 1%,#
 .features b{font-size:19px;font-weight:750;letter-spacing:-.02em}
 .features small{font-size:15px;color:#c3d4ed;margin-top:3px}
 .content{background:var(--bg);color:var(--text);border-radius:40px 40px 0 0;padding-bottom:80px}
-.address{display:flex;position:relative;isolation:isolate;align-items:center;padding-block:50px;border-bottom:1px solid var(--border)}
-.address h2{font-size:clamp(30px,2.5vw,38px)}
-.address p,.steps p,.faq p,.help>div>p,.plan p,dialog p{color:var(--muted)}
-.address p{font-size:17px;margin:10px 0 23px}
-.address img{width:min(29%,350px);height:auto;position:absolute;right:3%;z-index:-1}
-.address:before{content:'';position:absolute;inset:0 0 0 55%;background:radial-gradient(ellipse closest-side,#d5eaff,transparent);z-index:-1}
-.quick{background:#fff;border:1px solid #d4e0f3;border-radius:16px;box-shadow:0 6px 22px #2447750d;width:100%;max-width:690px}
-.quick label{flex:1;min-width:0;gap:12px;padding:0 20px;color:var(--blue)}
-.quick input{width:100%;min-width:0;height:56px;outline:0;border:none;background:none}
-.quick:focus-within{outline:2px solid #249bff}
-.quick .primary{min-height:58px;margin:-1px}
+.steps p,.faq p,.help>div>p,.plan p,dialog p{color:var(--muted)}
 .section{margin-top:76px}
 #plans h2{margin-bottom:34px}
 .cards{display:grid;grid-template-columns:repeat(4,1fr);gap:19px}
@@ -128,10 +118,9 @@ iframe{border:none;height:100%;width:100%;min-height:335px;background:var(--tint
 .foot-row+.foot-row{border-top:1px solid #bfdaff2b;font-size:14px;color:#bdcfe8;padding-block:22px}
 .night .content{border-radius:0}
 .night h1{font-size:clamp(48px,4.2vw,61px)}
-.night .hero .quick{max-width:min(44vw,584px)}
 .night .features{gap:14px;margin-top:5px}
 .night .features>div{border:1px solid var(--border);background:linear-gradient(160deg,#102e54,#061935);justify-content:flex-start;padding:23px;border-radius:18px}
-.night #plans{margin-top:54px}
+#plans{margin-top:0;padding-top:54px}
 .night .best{border-color:var(--cyan);box-shadow:0 0 0 1px var(--cyan),0 0 30px #00baff20}
 body:has(dialog[open]){overflow:hidden}
 dialog{width:min(94vw,494px);padding:36px;border-radius:24px;border:none;color:#081933;background:white;--muted:#536582;--link:#005acc;--surface:#e9f3ff}
@@ -180,11 +169,7 @@ dialog .primary{width:100%;min-height:50px}
  .features b{font-size:17px}
  .features small{font-size:13px}
  .features>div{gap:12px}
- .night .hero .quick{max-width:49vw}
  .night h1{font-size:4.7vw}
- .night .quick button{padding-inline:15px;font-size:14px}
- .address img{right:0;width:28%}
- .address>div{max-width:70%}
  .cards{grid-template-columns:repeat(2,1fr);gap:24px}
  .plan{padding:28px}
  .plan p{min-height:35px}
@@ -203,14 +188,7 @@ dialog .primary{width:100%;min-height:50px}
  .hero p{font-size:16px}
  .actions .primary{font-size:15px;padding-inline:17px}
  .more{font-size:15px}
- .night .hero .quick{max-width:340px}
- .night .quick{display:grid;gap:10px;background:none;border:none}
- .night .quick label{background:white;border-radius:14px}
  .night h1{font-size:42px}
- .address>div{max-width:100%}
- .address img{top:14px;width:22%}
- .address h2,.address p{max-width:78%}
- .quick{max-width:100%}
  .steps-list{grid-template-columns:1fr;gap:30px}
  .steps p{max-width:430px}
  .help,.contacts{grid-template-columns:1fr;gap:22px}
@@ -238,8 +216,6 @@ dialog .primary{width:100%;min-height:50px}
  .actions{width:100%;gap:21px}
  .actions .primary,.more{font-size:14px;gap:7px}
  .actions .primary{border-radius:13px;min-height:50px}
- .night .hero .quick{max-width:none;gap:9px}
- .night .quick input,.night .quick .primary{min-height:48px;height:48px}
  .features,.night .features{margin-top:0;gap:20px 10px}
  .features>div,.features>div:first-child,.features>div:last-child,.light .features>div+div{gap:10px;padding:0;border:none}
  .night .features{gap:10px}
@@ -249,16 +225,8 @@ dialog .primary{width:100%;min-height:50px}
  .features small{font-size:12px;margin-top:0}
  .hero{padding-bottom:20px}
  .content{border-radius:26px 26px 0 0;padding-bottom:42px}
- .address{padding-block:32px}
- .address h2{max-width:73%;font-size:clamp(23px,5.8vw,30px)}
- .address p{font-size:15px;max-width:100%;margin:13px 0 17px}
- .address img{width:30%;top:26px;right:-3%}
- .quick{display:grid;gap:12px;background:none;border:0;box-shadow:none}
- .quick label{background:white;border-radius:13px;border:1px solid var(--border);padding-inline:14px}
- .quick input,.quick .primary{min-height:50px;height:50px;margin:0}
- .quick:focus-within{outline:0}
- .quick label:focus-within{outline:2px solid #199aff}
- .section,.night #plans{margin-top:42px}
+ .section{margin-top:42px}
+ #plans{padding-top:42px}
  #plans h2{margin-bottom:26px}
  h2{font-size:29px}
  .cards{grid-template-columns:1fr}
@@ -288,7 +256,6 @@ dialog .primary{width:100%;min-height:50px}
  .features small{font-size:11px}
  .night .features>div{padding:10px 5px}
  .brand{font-size:15px}
- .address h2{font-size:21px}
 }
 @media(max-width:355px){
  .actions{gap:10px}
@@ -307,10 +274,9 @@ dialog .primary{width:100%;min-height:50px}
 #map-toggle{position:absolute;left:50%;transform:translateX(-50%);bottom:24px;min-height:46px;gap:9px;font-size:15px}
 .map iframe{position:absolute;inset:0;min-height:0;background:white}
 @media(min-width:901px){.light .features{grid-template-columns:1fr 1.15fr 1.15fr 1fr}}
-@media(max-width:700px){.hero-inner,.night .hero-inner{padding-bottom:59vw}.address img{max-width:150px}}
+@media(max-width:700px){.hero-inner,.night .hero-inner{padding-bottom:59vw}}
 #map-toggle .icon{color:white}
 @media(max-width:700px){
- .address img{right:0;width:27%}
  .night .features>div{border:1px solid var(--border)}
  .night .hero-inner{padding-bottom:64vw}
 }

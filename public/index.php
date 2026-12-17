@@ -10,12 +10,6 @@ $maxSpeed = max($speeds);
 $minPrice = min(array_column($plans, 'price'));
 function brand() { ?>
 <a class="brand" href="#top" aria-label="ТольяттиОптикСтрой, в начало страницы"><img src="assets/logo.svg" alt="" width="54" height="47">ТольяттиОптикСтрой</a>
-<?php }
-function addressForm(){ ?>
-<form class="quick">
-  <label><?=icon('pin')?><input aria-label="Адрес подключения" autocomplete="street-address" name="address" placeholder="Улица и номер дома" maxlength="160" required minlength="3"></label>
-  <button class="primary">Проверить адрес <?=icon('arrow')?></button>
-</form>
 <?php } ?>
 <!doctype html>
 <html lang="ru" class="<?=$night?'night':'light'?>">
@@ -24,29 +18,29 @@ function addressForm(){ ?>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#03142c">
 <title>Интернет в частный дом в Тольятти от <?=$minPrice?> ₽/мес — ТольяттиОптикСтрой</title>
-<meta name="description" content="Подключение оптоволоконного интернета в частном секторе Тольятти. Безлимитные тарифы от <?=min($speeds)?> до <?=$maxSpeed?> Мбит/с. Оставьте заявку на проверку адреса.">
+<meta name="description" content="Подключение оптоволоконного интернета в частном секторе Тольятти. Безлимитные тарифы от <?=min($speeds)?> до <?=$maxSpeed?> Мбит/с. Оставьте заявку на подключение.">
 <link rel="icon" href="assets/logo.svg">
 <link rel="preload" href="assets/manrope.ttf" as="font" crossorigin>
 <?php if (!$coverage): ?><link rel="preload" href="assets/house.webp" as="image">
 <?php endif ?>
-<link rel="stylesheet" href="style.css?v=9">
-<script src="app.js?v=9" defer></script>
+<link rel="stylesheet" href="style.css?v=10">
+<script src="app.js?v=10" defer></script>
 <?php if ($demo): ?><script src="demo.js?v=5" defer></script><?php endif ?>
 <?php if ($coverage): ?>
 <link rel="stylesheet" href="coverage/leaflet.css">
-<link rel="stylesheet" href="coverage/block.css">
+<link rel="stylesheet" href="coverage/block.css?v=10">
 <script src="coverage/leaflet.js" defer></script>
 <script src="coverage/city.js" defer></script>
 <script src="coverage/zones.js" defer></script>
 <script src="coverage/atlas.js" defer></script>
-<script src="coverage/block.js" defer></script>
+<script src="coverage/block.js?v=10" defer></script>
 <?php endif ?>
 </head>
 <body id="top">
 <header>
  <div class="wrap bar">
  <?php brand() ?>
- <nav id="nav"><?php if ($coverage): ?><a href="#address" class="active-area">Покрытие</a><?php endif ?><a href="#plans">Тарифы</a><a href="#steps">Подключение</a><?php if (!$coverage): ?><a href="#fiber">Почему оптика</a><?php endif ?><a href="#reviews">Отзывы</a><a href="#payment">Оплата</a><a href="#help">Поддержка</a><a href="#contacts">Контакты</a></nav>
+ <nav id="nav"><?php if ($coverage): ?><a href="#coverage" class="active-area">Покрытие</a><?php endif ?><a href="#plans">Тарифы</a><a href="#steps">Подключение</a><?php if (!$coverage): ?><a href="#fiber">Почему оптика</a><?php endif ?><a href="#reviews">Отзывы</a><a href="#payment">Оплата</a><a href="#help">Поддержка</a><a href="#contacts">Контакты</a></nav>
  <a class="call" href="tel:+78002225269" aria-label="Позвонить 8 800 222-52-69"><?=icon('phone')?><span>8 800 222-52-69</span></a>
  <button class="outline" data-order>Оставить заявку</button>
  <button class="menu" aria-label="Меню" aria-controls="nav" aria-expanded="false"><?=icon('menu')?><?=icon('close')?></button>
@@ -60,12 +54,14 @@ function addressForm(){ ?>
    <?php if($night): ?>
     <h1>Интернет<br>в частный дом.<br><em>Быстро и надёжно.</em></h1>
     <p>Оптоволоконный интернет в Тольятти<br>от <?=$minPrice?> ₽ в месяц</p>
-    <?php addressForm() ?>
    <?php else: ?>
     <h1>Интернет<br>в частный дом<br><em>в Тольятти</em></h1>
     <p>Безлимитный интернет по оптоволокну<br>от <b><?=$minPrice?> ₽</b> в месяц</p>
-    <div class="actions"><a href="#address" class="primary">Проверить адрес <?=icon('arrow')?></a><a class="more" href="#plans">Выбрать тариф <?=icon('down')?></a></div>
    <?php endif ?>
+   <div class="actions">
+    <button type="button" class="primary" data-order>Оставить заявку <?=icon('arrow')?></button>
+    <a class="more" href="#plans">Выбрать тариф <?=icon('down')?></a>
+   </div>
   </div>
  </div>
  <div class="wrap features">
@@ -77,14 +73,6 @@ function addressForm(){ ?>
 <?php endif ?>
 <div class="content">
 <div class="wrap">
-<?php if(!$night && !$coverage): ?>
-<section id="address" class="address">
- <div><h2>Проверьте возможность подключения</h2>
- <p>Укажите адрес, и мы уточним, можно ли подключить ваш дом.</p>
- <?php addressForm() ?></div>
- <img src="assets/pin.webp" width="700" height="467" alt="">
-</section>
-<?php endif ?>
 <section id="plans" class="section">
  <h2>Тарифы для дома</h2>
  <div class="cards">

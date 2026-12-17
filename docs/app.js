@@ -28,7 +28,6 @@ const fields = form.elements;
 const submit = one('#lead button');
 const result = one('#result');
 const error = one('.error');
-const quick = one('.quick');
 let busy = false;
 
 fields.consent.addEventListener('invalid', () => {
@@ -36,34 +35,24 @@ fields.consent.addEventListener('invalid', () => {
 });
 fields.consent.addEventListener('change', () => fields.consent.setCustomValidity(''));
 
-function openOrder(plan = '', check = false) {
+function openOrder(plan = '') {
   if (busy) return;
   result.hidden = true;
   one('#entry').hidden = false;
-  one('#order-title').textContent = check ? 'Проверка адреса' : 'Заявка на подключение';
   error.textContent = '';
   fields.consent.checked = false;
   fields.consent.setCustomValidity('');
   fields.plan.value = plan;
-  if (quick.elements.address.value.trim()) fields.address.value = quick.elements.address.value.trim();
   modal.showModal();
   (fields.address.value ? fields.phone : fields.address).focus();
 }
 all('[data-order]').forEach(b => b.onclick = () => openOrder(b.dataset.order));
-quick.onsubmit = e => {
-  e.preventDefault();
-  openOrder('',true);
-};
 one('#order .close').onclick = one('#result .primary').onclick = () => { if (!busy) modal.close(); };
 modal.addEventListener('click',e => {
   if(busy || e.target !== modal) return;
   const box = modal.getBoundingClientRect();
   if (e.clientX < box.left || e.clientX > box.right || e.clientY < box.top || e.clientY > box.bottom) modal.close();
 });
-modal.onclose = () => {
-  if (!fields.address.value || !result.hidden) return;
-  quick.elements.address.value = fields.address.value;
-};
 form.onsubmit = async e => {
   e.preventDefault();
   if (busy) return;
@@ -101,7 +90,6 @@ form.onsubmit = async e => {
       : 'Номер заявки — ' + data.id + '. Мы проверим адрес и перезвоним вам в рабочее время.';
     one('#result h2').focus();
     form.reset();
-    quick.reset();
   } catch {
     error.textContent = 'Не удалось подтвердить приём заявки. Повторите попытку или позвоните 8 800 222-52-69.';
   } finally {

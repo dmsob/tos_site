@@ -36,7 +36,7 @@ for v in ['a','b','c']:
     html = subprocess.check_output([php,'-r',f'$_GET["v"]="{v}"; require "public/index.php";']).decode()
     if 'Демо-режим' not in html:
         raise RuntimeError('Build only from a clean checkout without a live config.php.')
-    html=html.replace('action="request.php"','action="#" onsubmit="return false"').replace('<form class="quick">','<form class="quick" method="post" onsubmit="return false">')
+    html=html.replace('action="request.php"','action="#" onsubmit="return false"')
     html=html.replace('<head>',"""<head>
 <meta http-equiv="Content-Security-Policy" content="form-action 'none'; connect-src 'none'">""")
     for file, title in [('consent','Согласие на обработку персональных данных'),('privacy','Политика обработки персональных данных')]:

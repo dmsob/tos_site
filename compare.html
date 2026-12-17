@@ -18,15 +18,15 @@ a.open,button[aria-pressed=true]{background:#0669f4;color:white}.phone img{max-w
 <main><header><div><h1>ТольяттиОптикСтрой</h1><p>Выберите макет, чтобы открыть интерактивную версию.</p></div>
 <nav><button aria-pressed="true">Компьютер</button><button aria-pressed="false">Телефон</button></nav></header>
 <div id="both">
-<article><h2>А · Светлые разделы</h2><p>На первом экране можно перейти к тарифам или проверке адреса. <a href="А.html">Открыть А →</a></p><a href="А.html"><img src="screens/a1440.jpg?v=9" alt="Лендинг А"></a></article>
-<article><h2>Б · Тёмная тема</h2><p>Адрес можно ввести сразу под заголовком. <a href="Б.html">Открыть Б →</a></p><a href="Б.html"><img src="screens/b1440.jpg?v=9" alt="Лендинг Б"></a></article>
-<article><h2>В · Карта покрытия</h2><p>Выберите район и улицу на первом экране, затем укажите дом. <a href="c.html">Открыть В →</a></p><a href="c.html"><img src="screens/c1440.jpg?v=9" alt="Карта покрытия, вариант В"></a></article>
+<article><h2>А · Светлые разделы</h2><p>Под первым экраном сразу видны тарифы. <a href="А.html">Открыть А →</a></p><a href="А.html"><img src="screens/a1440.jpg?v=10" alt="Лендинг А"></a></article>
+<article><h2>Б · Тёмная тема</h2><p>Оставьте заявку или выберите тариф на первом экране. <a href="Б.html">Открыть Б →</a></p><a href="Б.html"><img src="screens/b1440.jpg?v=10" alt="Лендинг Б"></a></article>
+<article><h2>В · Карта покрытия</h2><p>Выберите район и улицу, чтобы увидеть их на карте. <a href="c.html">Открыть В →</a></p><a href="c.html"><img src="screens/c1440.jpg?v=10" alt="Карта покрытия, вариант В"></a></article>
 </div></main>
 <script>
 const buttons=document.querySelectorAll('button');
 buttons.forEach((b,i)=>b.onclick=()=>{
  buttons.forEach(t=>t.setAttribute('aria-pressed',String(t===b)));
  document.body.classList.toggle('phone',i===1);
- document.querySelectorAll('img').forEach((im,j)=>{im.src='screens/'+'abc'[j]+(i?'390':'1440')+'.jpg?v=9'});
+ document.querySelectorAll('img').forEach((im,j)=>{im.src='screens/'+'abc'[j]+(i?'390':'1440')+'.jpg?v=10'});
 });
 </script></html>

@@ -1,8 +1,8 @@
-<section id="address" class="coverage" aria-labelledby="coverage-title">
+<section id="coverage" class="coverage" aria-labelledby="coverage-title">
  <div class="wrap service-area">
   <div class="where">
    <h1 id="coverage-title">Зона покрытия<br><span>в Тольятти</span></h1>
-   <p>Выберите район, чтобы увидеть зону покрытия и проверить адрес вашего дома.</p>
+   <p>Выберите район, чтобы увидеть границы сети и список улиц.</p>
    <div class="areas" role="group" aria-label="Показать на карте">
     <button type="button" data-zone="all" aria-pressed="false"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M3 5l6-2 6 2 6-2v16l-6 2-6-2-6 2zM9 3v16m6-14v16"/></svg>Все районы</button>
    </div>
@@ -26,17 +26,13 @@
   <div class="lookup">
    <div class="area-card">
     <div class="area-name"><h2 id="district" aria-live="polite"></h2><span><?=icon('wifi')?>Оптоволокно</span></div>
-    <p>Выберите улицу или введите её название ниже.</p>
+    <p>Нажмите на улицу, чтобы увидеть её на карте.</p>
     <div id="streets" role="group" aria-label="Примеры улиц"></div>
    </div>
-   <form class="quick check-house" method="post" action="#" autocomplete="off">
-    <input type="hidden" name="address">
-    <label><?=icon('pin')?><input name="street" list="roads" aria-label="Улица" placeholder="Улица" maxlength="95" required></label>
-    <datalist id="roads"></datalist>
-    <input name="house" aria-label="Номер дома" placeholder="№ дома" pattern=".*[0-9].*" title="Введите номер дома" maxlength="16" required>
-    <button type="submit" class="primary">Проверить <?=icon('arrow')?></button>
-   </form>
-   <p class="ask">Нет вашей улицы? <button type="button" class="manual">Оставьте заявку</button> на проверку адреса.</p>
+   <div class="actions">
+    <button type="button" class="primary" data-order>Оставить заявку <?=icon('arrow')?></button>
+    <a class="more" href="#plans">Выбрать тариф <?=icon('down')?></a>
+   </div>
   </div>
  </div>
 </section>
