@@ -24,7 +24,7 @@ function addressForm(){ ?>
 <link rel="icon" href="assets/logo.svg">
 <link rel="preload" href="assets/manrope.ttf" as="font" crossorigin>
 <link rel="preload" href="assets/house.webp" as="image">
-<link rel="stylesheet" href="style.css?v=2">
+<link rel="stylesheet" href="style.css?v=3">
 <script src="app.js" defer></script>
 </head>
 <body id="top">
@@ -152,7 +152,21 @@ function addressForm(){ ?>
 </div>
 </main>
 <footer><div class="wrap">
- <div class="foot-row"><?php brand() ?><div class="docs"><?php for($i=1;$i<=3;$i++): ?><a href="assets/lic<?=$i?>.jpg" target="_blank" rel="noopener">Лицензия <?=$i?></a><?php endfor ?></div><button class="outline" data-order>Оставить заявку</button></div>
+ <div class="foot-row">
+  <?php brand() ?>
+  <div class="docs" id="licenses">
+   <a class="registry" href="https://rkn.gov.ru/activity/connection/register/license/p20000/?id=%D0%9B030-00114-77%2F00070385" target="_blank" rel="noopener noreferrer">
+    <span>Лицензия № Л030-00114-77/00070385</span>
+    <span>Реестр Роскомнадзора <?=icon('arrow')?></span>
+   </a>
+   <div class="scans">
+    <?php for($i=1;$i<=3;$i++): ?>
+    <a href="assets/lic<?=$i?>.jpg" target="_blank" rel="noopener">Лицензия <?=$i?></a>
+    <?php endfor ?>
+   </div>
+  </div>
+  <button class="outline" data-order>Оставить заявку</button>
+ </div>
  <div class="foot-row"><span>© <?=date('Y')?> ООО «ТольяттиОптикСтрой» · ИНН 6324045228</span><a href="assets/privacy.pdf" target="_blank" rel="noopener">Политика обработки персональных данных</a></div>
 </div></footer>
 <dialog id="order" aria-labelledby="order-title">

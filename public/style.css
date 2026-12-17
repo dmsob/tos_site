@@ -118,7 +118,12 @@ details[open] summary .icon{transform:rotate(45deg)}
 .contacts .link{margin-top:20px}
 iframe{border:none;height:100%;width:100%;min-height:335px;background:var(--tint)}
 .foot-row{justify-content:space-between;gap:15px;padding-block:35px}
-.docs{gap:22px;font-size:15px}
+.docs{flex-direction:column;gap:14px;font-size:15px}
+.registry{display:grid;gap:2px;text-align:center;font-weight:700}
+.registry span+span{color:var(--cyan);font-size:14px;font-weight:600}
+.registry .icon{transform:rotate(-45deg);width:16px}
+.registry:hover span+span{text-decoration:underline;text-underline-offset:4px}
+.scans{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:14px;color:#bdcfe8}
 .foot-row+.foot-row{border-top:1px solid #bfdaff2b;font-size:14px;color:#bdcfe8;padding-block:22px}
 .night .content{border-radius:0}
 .night .hero-inner{min-height:clamp(500px,36vw,610px)}
@@ -210,7 +215,8 @@ dialog .primary{width:100%;min-height:50px}
  .help>div>p{margin-top:12px}
  .contacts>div{padding:32px 28px 5px}
  .foot-row{flex-wrap:wrap}
- .docs{order:3;width:100%}
+ .docs{order:3;width:100%;align-items:flex-start}
+ .registry{text-align:left}
 }
 @media(max-width:700px){
  .bar{height:66px;gap:10px}
@@ -268,6 +274,7 @@ dialog .primary{width:100%;min-height:50px}
  iframe{min-height:275px}
  .foot-row{align-items:flex-start;flex-direction:column;padding-block:26px;gap:20px}
  .docs{font-size:14px}
+ .scans{column-gap:14px;font-size:13px}
  .foot-row+.foot-row{font-size:13px;gap:9px}
  dialog{padding:34px 22px 22px}
  dialog h2{font-size:23px}
