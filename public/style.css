@@ -307,3 +307,73 @@ dialog .primary{width:100%;min-height:50px}
  .night .features>div{border:1px solid var(--border)}
  .night .hero-inner{padding-bottom:64vw}
 }
+
+/* Сравнение технологий и отзывы */
+@media(min-width:1151px){
+ nav{font-size:14px;gap:16px;white-space:nowrap}
+}
+@media(min-width:1151px) and (max-width:1435px){
+ .bar{gap:12px}
+ .bar .call{font-size:16px}
+ .bar .outline{padding-inline:14px;font-size:14px}
+ nav{font-size:13px;gap:14px}
+}
+@media(min-width:1151px) and (max-width:1250px){
+ .bar .brand{font-size:16px;gap:6px}
+ .bar .brand img{width:35px}
+ .bar .call{font-size:15px}
+ .bar .call .icon{display:none}
+ .bar .outline{font-size:13px;padding-inline:11px}
+ nav{gap:11px}
+}
+@media(max-width:1150px){
+ nav.open{max-height:calc(100dvh - 76px);overflow:auto}
+}
+.fiber .cards{margin-top:30px}
+.fiber article,.review{
+ margin:0;padding:clamp(20px,1.85vw,28px);border-radius:22px;background:var(--surface);
+ border:1px solid var(--border);box-shadow:0 8px 24px #032d6007
+}
+.fiber article{--accent:#019df0;border-top:4px solid var(--accent)}
+.fiber article:nth-child(2){--accent:#496fff}
+.fiber article:nth-child(3){--accent:#07bcca}
+.fiber article:nth-child(4){--accent:#ff9f17}
+.fiber .icon{width:32px;height:32px;color:var(--accent);stroke-width:1.7}
+.fiber h3{margin:18px 0 11px;font-size:clamp(19px,1.45vw,22px)}
+.fiber p{color:var(--muted);font-size:16px;line-height:1.58}
+.rating{display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px;margin:16px 0 28px}
+.rating strong{font-size:18px;font-weight:800}
+.rating small,.review time{color:var(--muted);font-size:14px}
+.rating a{color:var(--link);text-decoration:underline;text-underline-offset:4px}
+.rating a:hover{text-decoration:none}
+.sr-only{position:absolute;overflow:hidden;clip-path:inset(50%);width:1px;height:1px;white-space:nowrap}
+.stars,.stars span{display:inline-flex;vertical-align:middle;position:relative;color:var(--border)}
+.stars span{position:absolute;inset:0;overflow:hidden;color:#ffa418}
+.stars .icon{width:21px;height:21px}
+.reviews-list{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.review{display:flex;flex-direction:column;align-items:flex-start}
+.review blockquote{margin:17px 0 25px;line-height:1.6;font-size:17px}
+.review figcaption{margin-top:auto;display:flex;align-items:center;gap:13px}
+.review time{display:block;margin-top:2px}
+.initial{display:grid;place-items:center;width:46px;height:46px;color:var(--link);background:var(--tint);border-radius:50%;font-size:19px;font-weight:800}
+.review:nth-child(2) .initial{background:#7661ff1f;color:#624bce}
+.review:nth-child(3) .initial{background:#1cc8b421;color:#027c72}
+.night .review:nth-child(2) .initial{color:#bbaaff}
+.night .review:nth-child(3) .initial{color:#3ee7d5}
+.reviews .outline{width:fit-content;margin:30px auto 0;border-color:#328bff;color:var(--link);min-height:52px}
+.reviews .outline:hover{color:white}
+@media(max-width:950px){
+ .reviews-list{grid-template-columns:1fr;gap:16px}
+ .review blockquote{margin:12px 0 17px}
+}
+@media(max-width:700px){
+ .fiber .cards{margin-top:22px;gap:14px}
+ .fiber article{display:grid;grid-template-columns:auto 1fr;gap:10px 12px;align-items:center}
+ .fiber .icon{width:25px;height:25px}
+ .fiber h3{margin:0}
+ .fiber p{font-size:15px;grid-column:1/-1}
+ .rating{margin:14px 0 20px}
+ .rating a{flex-basis:100%}
+ .review blockquote{font-size:16px}
+ .reviews .outline{margin-top:20px;max-width:100%;padding:0 12px;gap:8px;font-size:14px}
+}

@@ -24,14 +24,14 @@ function addressForm(){ ?>
 <link rel="icon" href="assets/logo.svg">
 <link rel="preload" href="assets/manrope.ttf" as="font" crossorigin>
 <link rel="preload" href="assets/house.webp" as="image">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=2">
 <script src="app.js" defer></script>
 </head>
 <body id="top">
 <header>
  <div class="wrap bar">
  <?php brand() ?>
- <nav id="nav"><a href="#plans">Тарифы</a><a href="#steps">Подключение</a><a href="#payment">Оплата</a><a href="#help">Поддержка</a><a href="#contacts">Контакты</a></nav>
+ <nav id="nav"><a href="#plans">Тарифы</a><a href="#steps">Подключение</a><a href="#fiber">Почему оптика</a><a href="#reviews">Отзывы</a><a href="#payment">Оплата</a><a href="#help">Поддержка</a><a href="#contacts">Контакты</a></nav>
  <a class="call" href="tel:+78002225269" aria-label="Позвонить 8 800 222-52-69"><?=icon('phone')?><span>8 800 222-52-69</span></a>
  <button class="outline" data-order>Оставить заявку</button>
  <button class="menu" aria-label="Меню" aria-controls="nav" aria-expanded="false"><?=icon('menu')?><?=icon('close')?></button>
@@ -99,6 +99,32 @@ function addressForm(){ ?>
  </div>
  <button data-order class="primary">Оставить заявку <?=icon('arrow')?></button>
 </section>
+<section id="fiber" class="section fiber" aria-labelledby="fiber-title">
+ <h2 id="fiber-title">Почему оптика, а не медь или 4G?</h2>
+ <div class="cards">
+  <article>
+   <?=icon('shield')?>
+   <h3>Защита от помех</h3>
+   <p>По медным проводам идёт электрический сигнал, по оптоволокну — свет. Помехи от силовых кабелей ему не мешают.</p>
+  </article>
+  <article>
+   <?=icon('tower')?>
+   <h3>Связь без вышки</h3>
+   <p>Кабель идёт прямо в дом. Скорость не зависит от уровня сигнала 4G и вечерней нагрузки на мобильную сеть.</p>
+  </article>
+  <article>
+   <?=icon('pulse')?>
+   <h3>Меньше задержек</h3>
+   <p>По оптике задержка обычно ниже и стабильнее, чем по 4G. Это особенно заметно в онлайн-играх и при видеозвонках.</p>
+  </article>
+  <article>
+   <?=icon('infinity')?>
+   <h3>Честный безлимит</h3>
+   <p>Смотрите кино, скачивайте игры и сохраняйте фото в облаке. На всех наших тарифах трафик без ограничений.</p>
+  </article>
+ </div>
+</section>
+<?php require __DIR__.'/../reviews.php'; ?>
 <section id="help" class="section help">
  <div><h2>Вопросы и ответы</h2><p>Нужна помощь? Позвоните нам</p><a class="call" href="tel:+78002225269"><?=icon('phone')?>8 800 222-52-69</a></div>
  <div class="faq">
