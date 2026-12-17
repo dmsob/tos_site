@@ -6,8 +6,8 @@ body{margin:0;font:500 16px/1.55 Manrope,Arial,sans-serif;background:#edf3fb;col
 main{width:min(95%,1680px);margin:auto;padding:36px 0}
 header,nav{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 h1,h2,p{margin:0;letter-spacing:-.035em}h1{font-size:clamp(25px,3vw,44px)}p{color:#495c76;letter-spacing:0}
-h2{font-size:clamp(19px,1.8vw,28px);margin-bottom:5px}
-#both{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2vw;margin-top:32px}
+h2{font-size:clamp(18px,1.48vw,25px);margin-bottom:5px}article p{font-size:15px}article p a{white-space:nowrap}
+#both{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2vw;margin-top:32px}
 article{min-width:0;display:grid;grid-template-rows:auto auto 1fr}img{display:block;width:100%;margin:20px auto 0;border-radius:15px;border:1px solid #dae5f5;box-shadow:0 12px 30px #061d3921}
 button{font:inherit;background:#fff;color:inherit;cursor:pointer;border:none}button,a.open{padding:12px 20px;border-radius:14px;font-size:15px;font-weight:750}
 a{color:#0566dd;text-decoration:none}a:hover{text-decoration:underline}
@@ -23,12 +23,13 @@ a.open,button[aria-pressed=true]{background:#0669f4;color:white}.phone img{max-w
 <article><h2>Б · Тёмная тема</h2><p>Оставьте заявку или выберите тариф на первом экране. <a href="Б.html">Открыть Б →</a></p><a href="Б.html"><img src="screens/b1440.jpg?v=11" alt="Лендинг Б"></a></article>
 <article><h2>В · Карта покрытия</h2><p>Выберите район и улицу, чтобы увидеть их на карте. <a href="c.html">Открыть В →</a></p><a href="c.html"><img src="screens/c1440.jpg?v=11" alt="Карта покрытия, вариант В"></a></article>
 <article><h2>Г · До 1 Гбит/с</h2><p>Вариант Б с подключением до 1 Гбит/с по согласованию. <a href="d.html">Открыть Г →</a></p><a href="d.html"><img src="screens/d1440.jpg?v=11" alt="Гигабитное подключение, вариант Г"></a></article>
+<article><h2>Д · Жизнь за городом</h2><p>Вариант Г с новыми иллюстрациями и ценой за день. <a href="e.html">Открыть Д →</a></p><a href="e.html"><img src="screens/e1440.jpg?v=11" alt="Оптика для загородного дома, вариант Д"></a></article>
 </div></main>
 <script>
 const buttons=document.querySelectorAll('button');
 buttons.forEach((b,i)=>b.onclick=()=>{
  buttons.forEach(t=>t.setAttribute('aria-pressed',String(t===b)));
  document.body.classList.toggle('phone',i===1);
- document.querySelectorAll('img').forEach((im,j)=>{im.src='screens/'+'abcd'[j]+(i?'390':'1440')+'.jpg?v=11'});
+ document.querySelectorAll('img').forEach((im,j)=>{im.src='screens/'+'abcde'[j]+(i?'390':'1440')+'.jpg?v=11'});
 });
 </script></html>

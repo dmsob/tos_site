@@ -2,7 +2,8 @@
 require __DIR__.'/../plans.php';
 require __DIR__.'/../icons.php';
 $demo = demo();
-$gigabit = $demo && ($_GET['v'] ?? '') === 'd';
+$story = $demo && ($_GET['v'] ?? '') === 'e';
+$gigabit = $story || ($demo && ($_GET['v'] ?? '') === 'd');
 $night = $gigabit || ($_GET['v'] ?? 'a') === 'b';
 $coverage = $demo && ($_GET['v'] ?? '') === 'c';
 $plans = plans();
@@ -26,6 +27,8 @@ function brand(bool $demo) { ?>
 <?php endif ?>
 <link rel="stylesheet" href="style.css?v=11">
 <?php if ($gigabit): ?><link rel="stylesheet" href="gigabit/banner.css">
+<?php endif ?>
+<?php if ($story): ?><link rel="stylesheet" href="story/story.css">
 <?php endif ?>
 <script src="app.js?v=10" defer></script>
 <?php if ($demo): ?><script src="demo.js?v=<?=$gigabit ? 12 : 11?>" defer></script><?php endif ?>
@@ -93,8 +96,16 @@ function brand(bool $demo) { ?>
 <?php endif ?>
 <div class="content">
 <div class="wrap">
+<?php if ($story) require __DIR__.'/story/signal.php'; ?>
 <section id="plans" class="section">
+<?php if ($story): ?>
+ <div class="story-price">
+  <h2>Тарифы для дома <span>от <?=number_format($minPrice / 30, 2, ',', ' ')?> ₽ в день</span></h2>
+  <p>От <?=$minPrice?> ₽ в месяц. Цена за день рассчитана для месяца из 30 дней.</p>
+ </div>
+<?php else: ?>
  <h2>Тарифы для дома</h2>
+<?php endif ?>
  <div class="cards">
  <?php foreach ($plans as $id => $plan): $best=$id==='net2'; ?>
   <article class="plan<?=$best?' best':''?>">
@@ -144,6 +155,7 @@ function brand(bool $demo) { ?>
   </article>
  </div>
 </section>
+<?php if ($story) require __DIR__.'/story/local.php'; ?>
 <?php require __DIR__.'/../reviews.php'; ?>
 <section id="help" class="section help">
  <div><h2>Вопросы и ответы</h2><p>Нужна помощь? Позвоните нам</p><a class="call" href="tel:+78002225269"><?=icon('phone')?>8 800 222-52-69</a></div>
@@ -155,6 +167,7 @@ function brand(bool $demo) { ?>
  <details><summary>Что делать, если пропал интернет? <?=icon('plus')?></summary><p>Проверьте питание роутера и оптического терминала. Перезагрузите их, не отсоединяя оптический кабель. Если связь не восстановилась, позвоните по номеру <a href="tel:+78002225269">8 800 222-52-69</a> и назовите адрес подключения.</p></details>
  </div>
 </section>
+<?php if ($story) require __DIR__.'/story/terrace.php'; ?>
 <section id="contacts" class="section contacts">
  <div><h2>Контакты</h2>
  <a class="call" href="tel:+78002225269"><?=icon('phone')?>8 800 222-52-69</a>

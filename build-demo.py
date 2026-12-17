@@ -34,7 +34,10 @@ for asset in Path('public/coverage').iterdir():
 (dest/'gigabit').mkdir(exist_ok=True)
 for asset in ['banner.css','light.svg']:
     copyfile(Path('public/gigabit')/asset, dest/'gigabit'/asset)
-for v in ['a','b','c','d']:
+(dest/'story').mkdir(exist_ok=True)
+for asset in ['story.css','home.webp','volga.webp','river.svg']:
+    copyfile(Path('public/story')/asset, dest/'story'/asset)
+for v in ['a','b','c','d','e']:
     php = os.getenv('PHP_BIN','php')
     html = subprocess.check_output([php,'-r',f'$_GET["v"]="{v}"; require "public/index.php";']).decode()
     if 'Демо-режим' not in html:
