@@ -8,8 +8,8 @@ $plans = plans();
 $speeds = array_column($plans, 'speed');
 $maxSpeed = max($speeds);
 $minPrice = min(array_column($plans, 'price'));
-function brand() { ?>
-<a class="brand" href="#top" aria-label="ТольяттиОптикСтрой, в начало страницы"><img src="assets/logo.svg" alt="" width="54" height="47">ТольяттиОптикСтрой</a>
+function brand(bool $demo) { ?>
+<a class="brand" href="#top" aria-label="ТольяттиОптикСтрой, в начало страницы"><img class="company-logo" src="assets/tos.png" alt="ТольяттиОптикСтрой" width="238" height="110"><?php if ($demo): ?><span hidden>ТольяттиОптикСтрой</span><?php endif ?></a>
 <?php } ?>
 <!doctype html>
 <html lang="ru" class="<?=$night?'night':'light'?>">
@@ -19,13 +19,13 @@ function brand() { ?>
 <meta name="theme-color" content="#03142c">
 <title>Интернет в частный дом в Тольятти от <?=$minPrice?> ₽/мес — ТольяттиОптикСтрой</title>
 <meta name="description" content="Подключение оптоволоконного интернета в частном секторе Тольятти. Безлимитные тарифы от <?=min($speeds)?> до <?=$maxSpeed?> Мбит/с. Оставьте заявку на подключение.">
-<link rel="icon" href="assets/logo.svg">
+<link rel="icon" href="assets/bird.svg">
 <link rel="preload" href="assets/manrope.ttf" as="font" crossorigin>
 <?php if (!$coverage): ?><link rel="preload" href="assets/house.webp" as="image">
 <?php endif ?>
-<link rel="stylesheet" href="style.css?v=10">
+<link rel="stylesheet" href="style.css?v=11">
 <script src="app.js?v=10" defer></script>
-<?php if ($demo): ?><script src="demo.js?v=5" defer></script><?php endif ?>
+<?php if ($demo): ?><script src="demo.js?v=11" defer></script><?php endif ?>
 <?php if ($coverage): ?>
 <link rel="stylesheet" href="coverage/leaflet.css">
 <link rel="stylesheet" href="coverage/block.css?v=10">
@@ -37,9 +37,22 @@ function brand() { ?>
 <?php endif ?>
 </head>
 <body id="top">
+<svg width="0" height="0" aria-hidden="true" style="position:absolute">
+ <defs>
+  <!-- Preserve the original artwork. Map the black lettering to white and the teal shades to blue. -->
+  <filter id="brand-colors" color-interpolation-filters="sRGB">
+   <feColorMatrix values="0 1 0 0 0  0 1 0 0 0  0 1 0 0 0  0 0 0 1 0"/>
+   <feComponentTransfer>
+    <feFuncR type="table" tableValues="1 1 .04 .06 .12 .42 .65"/>
+    <feFuncG type="table" tableValues="1 1 .35 .53 .79 .96 1"/>
+    <feFuncB type="table" tableValues="1 1 .95 1 1 1 1"/>
+   </feComponentTransfer>
+  </filter>
+ </defs>
+</svg>
 <header>
  <div class="wrap bar">
- <?php brand() ?>
+ <?php brand($demo) ?>
  <nav id="nav"><?php if ($coverage): ?><a href="#coverage" class="active-area">Покрытие</a><?php endif ?><a href="#plans">Тарифы</a><a href="#steps">Подключение</a><?php if (!$coverage): ?><a href="#fiber">Почему оптика</a><?php endif ?><a href="#reviews">Отзывы</a><a href="#payment">Оплата</a><a href="#help">Поддержка</a><a href="#contacts">Контакты</a></nav>
  <a class="call" href="tel:+78002225269" aria-label="Позвонить 8 800 222-52-69"><?=icon('phone')?><span>8 800 222-52-69</span></a>
  <button class="outline" data-order>Оставить заявку</button>
@@ -138,7 +151,7 @@ function brand() { ?>
  <div><h2>Контакты</h2>
  <a class="call" href="tel:+78002225269"><?=icon('phone')?>8 800 222-52-69</a>
  <p><?=icon('pin')?>Тольятти, ул. Герцена, 62, офис 403</p>
- <p><?=icon('clock')?>Пн–пт с 10:00 до 18:00</p>
+ <p><?=icon('clock')?>Пн–пт с 09:00 до 20:00</p>
  <a class="link" href="https://yandex.ru/maps/?rtext=~53.536391%2C49.41751" target="_blank" rel="noopener">Построить маршрут <?=icon('arrow')?></a>
  </div>
  <div class="map">
@@ -152,7 +165,7 @@ function brand() { ?>
 </main>
 <footer><div class="wrap">
  <div class="foot-row">
-  <?php brand() ?>
+  <?php brand($demo) ?>
   <div class="docs" id="licenses">
    <a class="registry" href="https://rkn.gov.ru/activity/connection/register/license/p20000/?id=%D0%9B030-00114-77%2F00070385" target="_blank" rel="noopener noreferrer">
     <span>Лицензия № Л030-00114-77/00070385</span>

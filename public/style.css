@@ -366,12 +366,12 @@ dialog .primary{width:100%;min-height:50px}
 .preview-dialog h2{padding-right:34px}
 #logos{width:min(94vw,842px);color:#f4faff;background:#081830;border:1px solid #2380b4;--muted:#afc1da}
 #logos .close{background:#203553}
-.logo-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:26px 0}
+.logo-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:26px 0}
 .logo-grid button{background:#041126;border:2px solid #183858;border-radius:17px;padding:23px 6px 19px;display:grid;justify-items:center;align-content:start;position:relative}
 .logo-grid button:hover{border-color:#198cd4}
 .logo-grid button[aria-pressed=true]{background:#0c284b;border-color:#26d6ff;box-shadow:inset 0 0 24px #00c3ff10}
 .logo-grid button[aria-pressed=true]:after{content:'✓';position:absolute;right:11px;top:11px;color:#032045;background:#42dfff;width:22px;line-height:22px;border-radius:50%;font-weight:800}
-.logo-grid b{font-size:17px;margin:16px 0 4px}
+.logo-grid b{font-size:16px;margin:16px 0 4px}
 .logo-grid small{color:#abbed8;font-weight:600}
 .logo-grid [aria-pressed=true] small{color:#53dfff}
 .logo-actions{justify-content:space-between}
@@ -393,10 +393,11 @@ dialog .primary{width:100%;min-height:50px}
 .inbox-confirm span{font-size:15px;font-weight:700}
 #clear,#confirm-clear{margin-left:auto;color:#b4273a;border-color:#f1bbc5}
 @media(max-width:760px){
- .logo-grid{grid-template-columns:1fr;gap:10px;margin:18px 0}
- .logo-grid button{grid-template-columns:56px 1fr;gap:2px 10px;justify-items:start;align-items:center;text-align:left;padding:13px 26px 13px 12px}
- .logo-grid img{width:56px;height:auto;grid-row:1/3}
- .logo-grid b{margin:0;font-size:16px}
+ .logo-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:14px 0}
+ .logo-grid button{grid-template-rows:auto 1fr auto;gap:4px;align-items:center;padding:10px 5px}
+ .logo-grid img{width:48px;height:auto}
+ .logo-grid b{margin:0;font-size:14px;line-height:1.25}
+ .logo-grid small{font-size:12px}
  .logo-grid button[aria-pressed=true]:after{width:18px;line-height:18px;right:7px;top:7px}
  .logo-actions,.preview-tools>div{gap:8px}
  .preview-tools button{font-size:13px;gap:6px;padding:9px 10px}
@@ -409,4 +410,18 @@ dialog .primary{width:100%;min-height:50px}
  .logo-actions .primary{width:100%}
  .inbox-confirm span{width:100%}
  .inbox-actions .primary{flex:1 0 100%}
+}
+
+/* Фирменный знак на тёмном фоне */
+.company-logo{filter:url(#brand-colors)}
+.brand img.company-logo{width:224px;height:auto;max-height:86px;object-fit:cover;object-position:center 56%}
+.bar .brand img.company-logo{width:210px}
+.logo-actions [data-logo="company"]{font-weight:700;gap:16px;border-radius:10px;outline-offset:2px}
+@media(max-width:1150px){
+ .bar .brand img.company-logo{width:187px;max-height:74px}
+}
+@media(max-width:700px){
+ .bar .brand img.company-logo{width:min(55vw,166px);max-height:66px}
+ .logo-actions [data-logo="company"]{gap:10px;font-size:13px;text-align:left}
+ .logo-actions .company-logo{width:134px;height:auto}
 }

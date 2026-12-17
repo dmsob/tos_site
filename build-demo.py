@@ -9,7 +9,7 @@ import re
 os.chdir(Path(__file__).resolve().parent)
 dest = Path('docs')
 (dest / 'assets').mkdir(exist_ok=True,parents=True)
-for asset in ['logo.svg','home.svg','wave.svg','shield.svg','house.webp','pin.webp','office.svg','manrope.ttf','OFL.txt']:
+for asset in ['tos.png','bird.svg','logo.svg','home.svg','wave.svg','shield.svg','house.webp','pin.webp','office.svg','manrope.ttf','OFL.txt']:
     copyfile(Path('public/assets')/asset, dest/'assets'/asset)
 copyfile('public/style.css',dest/'style.css')
 copyfile('public/demo.js',dest/'demo.js')

@@ -3,28 +3,35 @@
   const get = selector => document.querySelector(selector);
   const logoPanel = get('#logos');
   const inbox = get('#requests');
-  const logoKey = 'tos.logo.v1';
+  const logoKey = 'tos.logo.v2';
   const inboxKey = 'tos.demo.inbox.v1';
+  const favicon = get('link[rel="icon"]');
+  const companyIcon = favicon.getAttribute('href');
   const choices = [...logoPanel.querySelectorAll('[data-logo]')];
   let items = [];
 
   function selectLogo(key) {
-    const choice = choices.find(b => b.dataset.logo === key) || get('[data-logo="logo"]');
+    const choice = choices.find(b => b.dataset.logo === key) || get('[data-logo="company"]');
     const src = choice.querySelector('img').getAttribute('src');
-    document.querySelectorAll('.brand img').forEach(img => img.src = src);
-    get('link[rel="icon"]').href = src;
+    const original = choice.dataset.logo === 'company';
+    document.querySelectorAll('.brand img').forEach(img => {
+      img.src = src;
+      img.classList.toggle('company-logo',original);
+      img.alt = original ? 'ТольяттиОптикСтрой' : '';
+      img.nextElementSibling.hidden = original;
+    });
+    favicon.href = original ? companyIcon : src;
     for (const button of choices) {
       const picked = button === choice;
       button.setAttribute('aria-pressed', String(picked));
       const text = button.querySelector('small');
       if (text) text.textContent = picked ? 'Выбран сейчас' : 'Выбрать';
     }
-    const original = choice.dataset.logo === 'logo';
-    get('[data-logo="logo"] span').textContent = original ? 'Выбран исходный логотип' : 'Вернуть исходный логотип';
-    logoPanel.querySelector('[role="status"]').textContent = original ? 'Исходный логотип' : choice.querySelector('b').textContent;
+    get('[data-logo="company"] span').textContent = original ? 'Выбран логотип компании' : 'Вернуть логотип компании';
+    logoPanel.querySelector('[role="status"]').textContent = original ? 'Логотип компании' : choice.querySelector('b').textContent;
   }
   function restoreLogo() {
-    try { selectLogo(localStorage.getItem(logoKey)); } catch { selectLogo('logo'); }
+    try { selectLogo(localStorage.getItem(logoKey)); } catch { selectLogo('company'); }
   }
   choices.forEach(button => button.onclick = () => {
     selectLogo(button.dataset.logo);

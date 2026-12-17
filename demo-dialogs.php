@@ -1,9 +1,9 @@
 <dialog id="logos" class="preview-dialog" aria-labelledby="logos-title">
  <button class="close" type="button" aria-label="Закрыть"><?=icon('close')?></button>
  <h2 id="logos-title">Варианты логотипа</h2>
- <p>Выберите знак для шапки и подвала. Выбор сохранится в этом браузере для обоих вариантов сайта.</p>
+ <p>Выбор сохранится в этом браузере для всех трёх вариантов сайта.</p>
  <div class="logo-grid">
- <?php foreach (['wave'=>'Оптическая волна','home'=>'Дом и волокно','shield'=>'Монограмма «ТОС»'] as $key=>$title): ?>
+ <?php foreach (['logo'=>'Сигнал','wave'=>'Оптическая волна','home'=>'Дом и волокно','shield'=>'Монограмма «ТОС»'] as $key=>$title): ?>
   <button type="button" data-logo="<?=$key?>" aria-pressed="false">
    <img src="assets/<?=$key?>.svg" width="86" height="75" alt="">
    <b><?=$title?></b>
@@ -12,7 +12,7 @@
  <?php endforeach ?>
  </div>
  <div class="logo-actions">
-  <button type="button" data-logo="logo" aria-pressed="true"><img src="assets/logo.svg" width="32" height="28" alt=""><span>Исходный логотип</span></button>
+  <button type="button" data-logo="company" aria-pressed="true"><img class="company-logo" src="assets/tos.png" width="150" height="69" alt="ТольяттиОптикСтрой"><span>Логотип компании</span></button>
   <button type="button" class="primary" data-done>Готово</button>
  </div>
  <span role="status" class="sr-only"></span>
