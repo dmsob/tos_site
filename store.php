@@ -24,18 +24,28 @@ function db(): PDO {
         PDO::ATTR_TIMEOUT => 5
     ]);
     $db->exec('PRAGMA secure_delete=ON');
+    $db->exec('PRAGMA foreign_keys=ON');
     $db->exec('CREATE TABLE IF NOT EXISTS requests (
         id INTEGER PRIMARY KEY AUTOINCREMENT,
         created INTEGER NOT NULL, phone TEXT NOT NULL, address TEXT NOT NULL,
         plan TEXT NOT NULL, consent_hash TEXT NOT NULL,
         attempts INTEGER DEFAULT 0, next_try INTEGER DEFAULT 0, sent INTEGER
     )');
+    // Keep tariff values at submission time, including after a price change.
+    $db->exec('CREATE TABLE IF NOT EXISTS request_details (
+        id INTEGER PRIMARY KEY REFERENCES requests(id) ON DELETE CASCADE,
+        client TEXT NOT NULL, tariff TEXT NOT NULL, speed INTEGER, price INTEGER
+    )');
+    $db->exec('CREATE TABLE IF NOT EXISTS max_queue (
+        id INTEGER PRIMARY KEY REFERENCES requests(id) ON DELETE CASCADE,
+        attempts INTEGER DEFAULT 0, next_try INTEGER DEFAULT 0
+    )');
     $db->exec('CREATE TABLE IF NOT EXISTS limits_ip (token TEXT, created INTEGER)');
     $db->exec('CREATE INDEX IF NOT EXISTS by_phone ON requests(phone, created)');
     return $db;
 }
 
-function saveRequest(string $phone, string $address, string $plan): int {
+function saveRequest(string $phone, string $address, string $plan, string $client, ?array $tariff): int {
     $cfg = settings();
     $db = db();
     $time = time();
@@ -61,6 +71,11 @@ function saveRequest(string $phone, string $address, string $plan): int {
             $q = $db->prepare('INSERT INTO requests(created,phone,address,plan,consent_hash) VALUES (?,?,?,?,?)');
             $q->execute([$time,$phone,$address,$plan,$hash]);
             $id = $db->lastInsertId();
+            $db->prepare('INSERT INTO request_details(id,client,tariff,speed,price) VALUES (?,?,?,?,?)')
+               ->execute([$id,$client,$tariff['name'] ?? $plan,$tariff['speed'] ?? null,$tariff['price'] ?? null]);
+            if (!empty($cfg['max_enabled'])) {
+                $db->prepare('INSERT INTO max_queue(id) VALUES (?)')->execute([$id]);
+            }
         }
         $db->exec('COMMIT');
         return (int)$id;

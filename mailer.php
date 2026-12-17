@@ -3,11 +3,12 @@ declare(strict_types=1);
 use PHPMailer\PHPMailer\PHPMailer;
 if (PHP_SAPI !== 'cli') exit;
 require __DIR__.'/store.php';
+require __DIR__.'/billing.php';
 require __DIR__.'/lib/Exception.php';
 require __DIR__.'/lib/SMTP.php';
 require __DIR__.'/lib/PHPMailer.php';
 
-function sendLetter(array $cfg, string $title, string $body): void {
+function sendLetter(array $cfg, string $title, string $body, ?array $request = null): void {
     $m = new PHPMailer(true);
     $m->isSMTP();
     $m->CharSet = 'UTF-8';
@@ -22,6 +23,9 @@ function sendLetter(array $cfg, string $title, string $body): void {
     $m->addAddress($cfg['recipient']);
     $m->Subject = $title;
     $m->Body = $body;
+    if ($request !== null) {
+        $m->addStringAttachment(requestCsv($request),'tos-'.$request['id'].'.csv','base64','text/csv');
+    }
     $m->send();
 }
 
@@ -38,17 +42,20 @@ if (!flock($lock, LOCK_EX|LOCK_NB)) exit;
 $now = time();
 $db->prepare('DELETE FROM requests WHERE created <= ?')->execute([$now-30*86400]);
 $db->prepare('DELETE FROM limits_ip WHERE created < ?')->execute([$now-600]);
-$stmt = $db->prepare('SELECT * FROM requests WHERE sent IS NULL AND next_try<=? ORDER BY id LIMIT 20');
+$stmt = $db->prepare('SELECT r.*, d.client, d.tariff, d.speed, d.price
+    FROM requests r LEFT JOIN request_details d ON d.id=r.id
+    WHERE r.sent IS NULL AND r.next_try<=? ORDER BY r.id LIMIT 20');
 $stmt->execute([$now]);
 $failed = false;
 date_default_timezone_set('Europe/Samara');
 foreach ($stmt->fetchAll() as $row) {
     $id = $row['id'];
     $body = "Дата (Тольятти): ".date('d.m.Y H:i',$row['created'])."\n".
+            ($row['client'] ? "Имя: ".$row['client']."\n" : '').
             "Телефон: ".$row['phone']."\nАдрес: ".$row['address']."\nТариф: ".$row['plan']."\n".
             "Согласие на обработку данных получено.";
     try {
-        sendLetter($cfg,"Заявка №$id на подключение",$body);
+        sendLetter($cfg,"Заявка №$id на подключение",$body,$row);
         $db->prepare('UPDATE requests SET sent=? WHERE id=?')->execute([time(),$id]);
     } catch (Throwable $e) {
         $failed = true;

@@ -2,6 +2,9 @@
 // Скопируйте в config.php вне public. Никогда не отдавайте этот файл через веб-сервер.
 return [
     'live' => false,
+    'max_enabled' => false, // уведомлять только о новых заявках
+    'max_chat_id' => '',    // числовой идентификатор закрытого чата MAX
+    'max_token' => getenv('TOS_MAX_TOKEN') ?: '', // переменная окружения задания cron
     'recipient' => 'info@tltopticstroy.ru',   // адрес отдела подключений
     'host' => '',        // SMTP-сервер
     'port' => 465,

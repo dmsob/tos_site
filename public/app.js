@@ -54,7 +54,7 @@ quick.onsubmit = e => {
   e.preventDefault();
   openOrder('',true);
 };
-one('.close').onclick = one('#result button').onclick = () => { if (!busy) modal.close(); };
+one('#order .close').onclick = one('#result .primary').onclick = () => { if (!busy) modal.close(); };
 modal.addEventListener('click',e => {
   if(busy || e.target !== modal) return;
   const box = modal.getBoundingClientRect();
@@ -94,11 +94,12 @@ form.onsubmit = async e => {
       error.textContent = data.error || 'Заявка не принята. Попробуйте ещё раз или позвоните 8 800 222-52-69.';
       return;
     }
+    if (data.demo) form.dispatchEvent(new Event('demo-request'));
     one('#entry').hidden = true;
     result.hidden = false;
-    one('#result h2').textContent = data.demo ? 'Форма работает' : 'Заявка принята';
+    one('#result h2').textContent = data.demo ? 'Демо-заявка добавлена' : 'Заявка принята';
     one('#result p').textContent = data.demo
-      ? 'Сервер проверил данные в тестовом режиме. Письмо оператору не отправлялось.'
+      ? 'Заявка добавлена в список демоверсии. Данные не отправлены оператору.'
       : 'Номер заявки — ' + data.id + '. Мы проверим адрес и перезвоним вам в рабочее время.';
     one('#result h2').focus();
     form.reset();

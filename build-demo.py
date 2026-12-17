@@ -9,9 +9,10 @@ import re
 os.chdir(Path(__file__).resolve().parent)
 dest = Path('docs')
 (dest / 'assets').mkdir(exist_ok=True,parents=True)
-for asset in ['logo.svg','house.webp','pin.webp','office.svg','manrope.ttf','OFL.txt']:
+for asset in ['logo.svg','home.svg','wave.svg','shield.svg','house.webp','pin.webp','office.svg','manrope.ttf','OFL.txt']:
     copyfile(Path('public/assets')/asset, dest/'assets'/asset)
 copyfile('public/style.css',dest/'style.css')
+copyfile('public/demo.js',dest/'demo.js')
 (dest/'.nojekyll').touch()
 
 def write(name,html):
@@ -25,7 +26,6 @@ js = Path('public/app.js').read_text()
 start = js.index('    const response = await fetch')
 end = js.index('    if (!response.ok')
 js = js[:start] + '    const response = {ok:true};\n    const data = {demo:true,ok:true};\n' + js[end:]
-js = js.replace('Сервер проверил данные в тестовом режиме. Письмо оператору не отправлялось.', 'Данные проверены в браузере. В демоверсии отправка отключена.')
 (dest/'app.js').write_text(js, encoding='utf-8')
 for v in ['a','b']:
     php = os.getenv('PHP_BIN','php')

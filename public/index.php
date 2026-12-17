@@ -24,8 +24,9 @@ function addressForm(){ ?>
 <link rel="icon" href="assets/logo.svg">
 <link rel="preload" href="assets/manrope.ttf" as="font" crossorigin>
 <link rel="preload" href="assets/house.webp" as="image">
-<link rel="stylesheet" href="style.css?v=4">
-<script src="app.js" defer></script>
+<link rel="stylesheet" href="style.css?v=5">
+<script src="app.js?v=5" defer></script>
+<?php if ($demo): ?><script src="demo.js?v=5" defer></script><?php endif ?>
 </head>
 <body id="top">
 <header>
@@ -167,6 +168,7 @@ function addressForm(){ ?>
   </div>
   <button class="outline" data-order>Оставить заявку</button>
  </div>
+ <?php if ($demo) require __DIR__.'/../demo.php'; ?>
  <div class="foot-row"><span>© <?=date('Y')?> ООО «ТольяттиОптикСтрой» · ИНН 6324045228</span><a href="assets/privacy.pdf" target="_blank" rel="noopener">Политика обработки персональных данных</a></div>
 </div></footer>
 <dialog id="order" aria-labelledby="order-title">
@@ -174,19 +176,21 @@ function addressForm(){ ?>
  <div id="entry">
  <h2 id="order-title">Заявка на подключение</h2>
  <p>Проверим адрес и позвоним вам, чтобы обсудить стоимость и сроки подключения.</p>
- <?php if($demo): ?><div class="demo">Демо-режим. Введите тестовые данные. Заявка не будет сохранена или отправлена оператору.</div><?php endif ?>
+ <?php if($demo): ?><div class="demo">Демо-режим. Введите тестовые данные. Заявка останется в этой вкладке. Оператор её не получит.</div><?php endif ?>
  <form id="lead" action="request.php" method="post">
+  <label>Имя <span class="optional">(необязательно)</span><input name="client" maxlength="60" autocomplete="given-name" placeholder="Как к вам обращаться"></label>
   <label>Адрес подключения<input name="address" required minlength="3" maxlength="160" autocomplete="street-address" placeholder="Улица и номер дома"></label>
   <label>Телефон<input name="phone" type="tel" autocomplete="tel" maxlength="25" required placeholder="+7 (___) ___-__-__"></label>
   <label>Тариф<select name="plan"><option value="">Нужна помощь с выбором</option>
-  <?php foreach($plans as $id=>$plan): ?><option value="<?=$id?>"><?=$plan['name']?> · <?=$plan['speed']?> Мбит/с · <?=$plan['price']?> ₽</option><?php endforeach ?></select></label>
+  <?php foreach($plans as $id=>$plan): ?><option value="<?=$id?>" data-name="<?=$plan['name']?>" data-speed="<?=$plan['speed']?>" data-price="<?=$plan['price']?>"><?=$plan['name']?> · <?=$plan['speed']?> Мбит/с · <?=$plan['price']?> ₽</option><?php endforeach ?></select></label>
   <label class="trap" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
   <label class="agree"><input name="consent" value="yes" type="checkbox" required><span>Даю <a href="assets/consent.pdf" target="_blank" rel="noopener">согласие на обработку персональных данных</a> и ознакомлен с <a href="assets/privacy.pdf" target="_blank" rel="noopener">политикой обработки данных</a></span></label>
   <div class="error" role="alert"></div>
   <button class="primary"><?=$demo?'Проверить форму':'Отправить заявку'?> <?=icon('arrow')?></button>
  </form>
  </div>
- <div id="result" hidden><div class="step-icon"><?=icon('ok')?></div><h2 tabindex="-1"></h2><p></p><button class="primary" type="button">Закрыть</button></div>
+ <div id="result" hidden><div class="step-icon"><?=icon('ok')?></div><h2 tabindex="-1"></h2><p></p><button class="primary" type="button">Закрыть</button><?php if ($demo): ?><button class="link" data-dialog="requests" type="button">Открыть демо-заявки <?=icon('arrow')?></button><?php endif ?></div>
 </dialog>
+<?php if ($demo) require __DIR__.'/../demo-dialogs.php'; ?>
 </body>
 </html>

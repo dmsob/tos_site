@@ -22,6 +22,10 @@ if (($_SERVER['HTTP_X_FORM'] ?? '') !== 'request' || field('website') !== '') {
     reply(403, ['error'=>'Обновите страницу и попробуйте ещё раз.']);
 }
 if ((int)($_SERVER['CONTENT_LENGTH'] ?? 0) > 8192) reply(413,['error'=>'Проверьте длину полей.']);
+$client = field('client');
+if (!preg_match('/^[^\x00-\x1F\x7F]{0,60}$/uD',$client)) {
+    reply(422,['error'=>'Проверьте имя. Допустимо до 60 символов.']);
+}
 $address = field('address');
 $raw = field('phone');
 $plan = field('plan');
@@ -44,7 +48,7 @@ try {
         $p = $plans[$plan];
         $description = $p['name'].' · '.$p['speed'].' Мбит/с · '.$p['price'].' ₽ в месяц';
     }
-    $id = saveRequest('+7'.substr($phone,-10),$address,$description);
+    $id = saveRequest('+7'.substr($phone,-10),$address,$description,$client,$plans[$plan] ?? null);
     if (!$id) reply(429,['error'=>'Слишком много заявок. Попробуйте через 10 минут или позвоните 8 800 222-52-69.']);
     reply(201,['ok'=>true,'id'=>$id]);
 } catch (Throwable $e) {

@@ -10,9 +10,9 @@
 <link rel="icon" href="assets/logo.svg">
 <link rel="preload" href="assets/manrope.ttf" as="font" crossorigin>
 <link rel="preload" href="assets/house.webp" as="image">
-<link rel="stylesheet" href="style.css?v=4">
-<script src="app.js" defer></script>
-</head>
+<link rel="stylesheet" href="style.css?v=5">
+<script src="app.js?v=5" defer></script>
+<script src="demo.js?v=5" defer></script></head>
 <body id="top">
 <header>
  <div class="wrap bar">
@@ -232,6 +232,13 @@
   </div>
   <button class="outline" data-order>Оставить заявку</button>
  </div>
+ <div class="foot-row preview-tools" id="tools">
+ <span>Демонстрация сайта</span>
+ <div>
+  <button data-dialog="logos" aria-haspopup="dialog"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="m15 5 4 4M4 16 17 3q1-1 2 0l2 2q1 1 0 2L8 20l-5 1z"/></svg>Выбрать логотип</button>
+  <button data-dialog="requests" aria-haspopup="dialog">Демо-заявки <b id="inbox-count">0</b></button>
+ </div>
+</div>
  <div class="foot-row"><span>© 2026 ООО «ТольяттиОптикСтрой» · ИНН 6324045228</span><a href="https://tltopticstroy.ru/%D0%9F%D0%BE%D0%BB%D0%B8%D1%82%D0%B8%D0%BA%D0%B0%20%D0%BE%D0%B1%D1%80%D0%B0%D0%B1%D0%BE%D1%82%D0%BA%D0%B8%20%D0%BF%D0%B5%D1%80%D1%81%D0%BE%D0%BD%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D1%85%20%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85.pdf" target="_blank" rel="noopener">Политика обработки персональных данных</a></div>
 </div></footer>
 <dialog id="order" aria-labelledby="order-title">
@@ -239,18 +246,67 @@
  <div id="entry">
  <h2 id="order-title">Заявка на подключение</h2>
  <p>Проверим адрес и позвоним вам, чтобы обсудить стоимость и сроки подключения.</p>
- <div class="demo">Демо-режим. Введите тестовые данные. Заявка не будет сохранена или отправлена оператору.</div> <form id="lead" action="#" onsubmit="return false" method="post">
+ <div class="demo">Демо-режим. Введите тестовые данные. Заявка останется в этой вкладке. Оператор её не получит.</div> <form id="lead" action="#" onsubmit="return false" method="post">
+  <label>Имя <span class="optional">(необязательно)</span><input name="client" maxlength="60" autocomplete="given-name" placeholder="Как к вам обращаться"></label>
   <label>Адрес подключения<input name="address" required minlength="3" maxlength="160" autocomplete="street-address" placeholder="Улица и номер дома"></label>
   <label>Телефон<input name="phone" type="tel" autocomplete="tel" maxlength="25" required placeholder="+7 (___) ___-__-__"></label>
   <label>Тариф<select name="plan"><option value="">Нужна помощь с выбором</option>
-  <option value="net1">Безлимитный 1 · 50 Мбит/с · 700 ₽</option><option value="net2">Безлимитный 2 · 100 Мбит/с · 850 ₽</option><option value="net3">Безлимитный 3 · 150 Мбит/с · 1000 ₽</option><option value="net4">Безлимитный 4 · 200 Мбит/с · 1300 ₽</option><option value="tv1">Интернет-ТВ 1 · 50 Мбит/с · 980 ₽</option><option value="tv2">Интернет-ТВ 2 · 100 Мбит/с · 1130 ₽</option><option value="tv3">Интернет-ТВ 3 · 150 Мбит/с · 1280 ₽</option><option value="tv4">Интернет-ТВ 4 · 200 Мбит/с · 1580 ₽</option></select></label>
+  <option value="net1" data-name="Безлимитный 1" data-speed="50" data-price="700">Безлимитный 1 · 50 Мбит/с · 700 ₽</option><option value="net2" data-name="Безлимитный 2" data-speed="100" data-price="850">Безлимитный 2 · 100 Мбит/с · 850 ₽</option><option value="net3" data-name="Безлимитный 3" data-speed="150" data-price="1000">Безлимитный 3 · 150 Мбит/с · 1000 ₽</option><option value="net4" data-name="Безлимитный 4" data-speed="200" data-price="1300">Безлимитный 4 · 200 Мбит/с · 1300 ₽</option><option value="tv1" data-name="Интернет-ТВ 1" data-speed="50" data-price="980">Интернет-ТВ 1 · 50 Мбит/с · 980 ₽</option><option value="tv2" data-name="Интернет-ТВ 2" data-speed="100" data-price="1130">Интернет-ТВ 2 · 100 Мбит/с · 1130 ₽</option><option value="tv3" data-name="Интернет-ТВ 3" data-speed="150" data-price="1280">Интернет-ТВ 3 · 150 Мбит/с · 1280 ₽</option><option value="tv4" data-name="Интернет-ТВ 4" data-speed="200" data-price="1580">Интернет-ТВ 4 · 200 Мбит/с · 1580 ₽</option></select></label>
   <label class="trap" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
   <label class="agree"><input name="consent" value="yes" type="checkbox" required><span>Даю <a href="https://tltopticstroy.ru/%D0%A1%D0%BE%D0%B3%D0%BB%D0%B0%D1%81%D0%B8%D0%B5%20%D0%BD%D0%B0%20%D0%BE%D0%B1%D1%80%D0%B0%D0%B1%D0%BE%D1%82%D0%BA%D1%83%20%D0%BF%D0%B5%D1%80%D1%81%D0%BE%D0%BD%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D1%85%20%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85.pdf" target="_blank" rel="noopener">согласие на обработку персональных данных</a> и ознакомлен с <a href="https://tltopticstroy.ru/%D0%9F%D0%BE%D0%BB%D0%B8%D1%82%D0%B8%D0%BA%D0%B0%20%D0%BE%D0%B1%D1%80%D0%B0%D0%B1%D0%BE%D1%82%D0%BA%D0%B8%20%D0%BF%D0%B5%D1%80%D1%81%D0%BE%D0%BD%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D1%85%20%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85.pdf" target="_blank" rel="noopener">политикой обработки данных</a></span></label>
   <div class="error" role="alert"></div>
   <button class="primary">Проверить форму <svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
  </form>
  </div>
- <div id="result" hidden><div class="step-icon"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="m4 12 5 5L20 6"/></svg></div><h2 tabindex="-1"></h2><p></p><button class="primary" type="button">Закрыть</button></div>
+ <div id="result" hidden><div class="step-icon"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="m4 12 5 5L20 6"/></svg></div><h2 tabindex="-1"></h2><p></p><button class="primary" type="button">Закрыть</button><button class="link" data-dialog="requests" type="button">Открыть демо-заявки <svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button></div>
+</dialog>
+<dialog id="logos" class="preview-dialog" aria-labelledby="logos-title">
+ <button class="close" type="button" aria-label="Закрыть"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
+ <h2 id="logos-title">Варианты логотипа</h2>
+ <p>Выберите знак для шапки и подвала. Выбор сохранится в этом браузере для обоих вариантов сайта.</p>
+ <div class="logo-grid">
+   <button type="button" data-logo="wave" aria-pressed="false">
+   <img src="assets/wave.svg" width="86" height="75" alt="">
+   <b>Оптическая волна</b>
+   <small>Выбрать</small>
+  </button>
+   <button type="button" data-logo="home" aria-pressed="false">
+   <img src="assets/home.svg" width="86" height="75" alt="">
+   <b>Дом и волокно</b>
+   <small>Выбрать</small>
+  </button>
+   <button type="button" data-logo="shield" aria-pressed="false">
+   <img src="assets/shield.svg" width="86" height="75" alt="">
+   <b>Монограмма «ТОС»</b>
+   <small>Выбрать</small>
+  </button>
+  </div>
+ <div class="logo-actions">
+  <button type="button" data-logo="logo" aria-pressed="true"><img src="assets/logo.svg" width="32" height="28" alt=""><span>Исходный логотип</span></button>
+  <button type="button" class="primary" data-done>Готово</button>
+ </div>
+ <span role="status" class="sr-only"></span>
+</dialog>
+<dialog id="requests" class="preview-dialog" aria-labelledby="requests-title">
+ <button class="close" type="button" aria-label="Закрыть"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
+ <h2 id="requests-title">Демо-заявки</h2>
+ <p>Здесь видны только тестовые заявки из этой вкладки. После её закрытия список исчезнет. Уведомления отключены.</p>
+ <div class="inbox-empty">
+  <b>Пока нет заявок</b>
+  <p>Добавьте пример или заполните форму на сайте тестовыми данными.</p>
+  <button type="button" class="primary" id="sample">Добавить пример <svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M4 12h16M12 4v16"/></svg></button>
+ </div>
+ <div class="inbox-list" aria-live="polite"></div>
+ <div class="inbox-actions" hidden>
+  <button type="button" class="primary" data-export="csv">CSV для Excel</button>
+  <button type="button" data-export="json">JSON</button>
+  <button type="button" id="clear">Очистить</button>
+ </div>
+ <div class="inbox-confirm" hidden>
+  <span>Удалить все демо-заявки?</span>
+  <button type="button" id="cancel-clear">Отмена</button>
+  <button type="button" id="confirm-clear">Удалить</button>
+ </div>
 </dialog>
 </body>
 </html>
