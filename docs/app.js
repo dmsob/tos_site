@@ -22,13 +22,6 @@ document.addEventListener('keydown', e => {
 one('[href="#payment"]').onclick = () => payment.open = true;
 if (location.hash === '#payment') payment.open = true;
 
-for (const button of all('[data-type]')) {
-  button.onclick = () => {
-    all('[data-type]').forEach(b => b.setAttribute('aria-pressed',String(b === button)));
-    all('[data-category]').forEach(c => c.hidden = c.dataset.category !== button.dataset.type);
-  };
-}
-
 const modal = one('#order');
 const form = one('#lead');
 const fields = form.elements;

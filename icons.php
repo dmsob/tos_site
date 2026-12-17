@@ -11,7 +11,7 @@ function icon(string $name): string {
         'pin'=>'<path d="M20 10c0 5.6-8 12-8 12S4 15.6 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/>',
         'speed'=>'<path d="M3 19a10.6 10.6 0 1 1 18 0M4 14h1.5M6 8l1.3 1.3M12 6v1.5M18.5 14H20M12 16l5.4-7.5"/><circle cx="12" cy="16" r="1.4"/>',
         'infinity'=>'<path d="M12 12C10 9.5 8.4 7 5.7 7a5 5 0 0 0 0 10c2.7 0 4.3-2.5 6.3-5s3.6-5 6.3-5a5 5 0 0 1 0 10c-2.7 0-4.3-2.5-6.3-5Z"/>',
-        'tv'=>'<rect x="1.5" y="4" rx="2.5" width="21" height="14"/><path d="M8 21h8m-4-3v3"/><path d="m10 8 5 3-5 3Z"/>',
+        'home'=>'<path d="M2 10.5 12 2l10 8.5M4.5 8.5V21h15V8.5M9.5 21v-7h5v7"/>',
         'support'=>'<path d="M2.5 14v-2a9.5 9.5 0 0 1 19 0v4a5 5 0 0 1-5 5H13"/><rect x="2.5" y="11" width="4.5" height="7" rx="2"/><rect x="17" y="11" width="4.5" height="7" rx="2"/><path d="M11 21h2"/>',
         'menu'=>'<path d="M3 5h18M3 12h18M3 19h18"/>',
         'close'=>'<path d="M5 5l14 14M19 5 5 19"/>',

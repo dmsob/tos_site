@@ -5,6 +5,9 @@ $night = ($_GET['v'] ?? 'a') === 'b';
 $demo = demo();
 $coverage = $demo && ($_GET['v'] ?? '') === 'c';
 $plans = plans();
+$speeds = array_column($plans, 'speed');
+$maxSpeed = max($speeds);
+$minPrice = min(array_column($plans, 'price'));
 function brand() { ?>
 <a class="brand" href="#top" aria-label="ТольяттиОптикСтрой, в начало страницы"><img src="assets/logo.svg" alt="" width="54" height="47">ТольяттиОптикСтрой</a>
 <?php }
@@ -20,14 +23,14 @@ function addressForm(){ ?>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#03142c">
-<title>Интернет в частный дом в Тольятти от 700 ₽/мес — ТольяттиОптикСтрой</title>
-<meta name="description" content="Подключение оптоволоконного интернета в частном секторе Тольятти. Безлимитные тарифы от 50 до 200 Мбит/с, пакеты с ТВ. Оставьте заявку на проверку адреса.">
+<title>Интернет в частный дом в Тольятти от <?=$minPrice?> ₽/мес — ТольяттиОптикСтрой</title>
+<meta name="description" content="Подключение оптоволоконного интернета в частном секторе Тольятти. Безлимитные тарифы от <?=min($speeds)?> до <?=$maxSpeed?> Мбит/с. Оставьте заявку на проверку адреса.">
 <link rel="icon" href="assets/logo.svg">
 <link rel="preload" href="assets/manrope.ttf" as="font" crossorigin>
 <?php if (!$coverage): ?><link rel="preload" href="assets/house.webp" as="image">
 <?php endif ?>
-<link rel="stylesheet" href="style.css?v=7">
-<script src="app.js?v=7" defer></script>
+<link rel="stylesheet" href="style.css?v=9">
+<script src="app.js?v=9" defer></script>
 <?php if ($demo): ?><script src="demo.js?v=5" defer></script><?php endif ?>
 <?php if ($coverage): ?>
 <link rel="stylesheet" href="coverage/leaflet.css">
@@ -56,17 +59,17 @@ function addressForm(){ ?>
   <div class="wrap hero-inner">
    <?php if($night): ?>
     <h1>Интернет<br>в частный дом.<br><em>Быстро и надёжно.</em></h1>
-    <p>Оптоволоконный интернет в Тольятти<br>от 700 ₽ в месяц</p>
+    <p>Оптоволоконный интернет в Тольятти<br>от <?=$minPrice?> ₽ в месяц</p>
     <?php addressForm() ?>
    <?php else: ?>
     <h1>Интернет<br>в частный дом<br><em>в Тольятти</em></h1>
-    <p>Безлимитный интернет по оптоволокну<br>от <b>700 ₽</b> в месяц</p>
+    <p>Безлимитный интернет по оптоволокну<br>от <b><?=$minPrice?> ₽</b> в месяц</p>
     <div class="actions"><a href="#address" class="primary">Проверить адрес <?=icon('arrow')?></a><a class="more" href="#plans">Выбрать тариф <?=icon('down')?></a></div>
    <?php endif ?>
   </div>
  </div>
  <div class="wrap features">
-  <?php foreach([['speed','До 200 Мбит/с','Скорость интернета'],['infinity','Безлимит','На всех тарифах'],['tv','193 канала','В пакетах с ТВ'],['support','Поддержка','В Тольятти']] as [$ic,$title,$sub]): ?>
+  <?php foreach([['speed',"До $maxSpeed Мбит/с",'Скорость интернета'],['infinity','Безлимит','На всех тарифах'],['home','Оптоволокно','Прямо в дом'],['support','Поддержка','В Тольятти']] as [$ic,$title,$sub]): ?>
   <div><?=icon($ic)?><div><b><?=$title?></b><small><?=$sub?></small></div></div>
   <?php endforeach ?>
  </div>
@@ -83,21 +86,15 @@ function addressForm(){ ?>
 </section>
 <?php endif ?>
 <section id="plans" class="section">
- <div class="section-top"><h2>Тарифы для дома</h2>
-  <div class="switch" role="group" aria-label="Услуги">
-   <button aria-pressed="true" data-type="net">Интернет</button>
-   <button aria-pressed="false" data-type="tv">Интернет + ТВ</button>
-  </div>
- </div>
- <div class="cards" aria-live="polite">
- <?php foreach ($plans as $id => $plan): $tv=$plan['type']==='tv'; $best=$plan['speed']===100; ?>
-  <article class="plan <?=$best?'best':''?>" data-category="<?=$plan['type']?>" <?=$tv?'hidden':''?>>
+ <h2>Тарифы для дома</h2>
+ <div class="cards">
+ <?php foreach ($plans as $id => $plan): $best=$id==='net2'; ?>
+  <article class="plan<?=$best?' best':''?>">
    <?php if($best): ?><span class="tag">Рекомендуем</span><?php endif ?>
    <h3><?=$plan['name']?></h3>
    <div class="speed"><?=icon('speed')?><b><?=$plan['speed']?></b> Мбит/с</div>
    <p><?=$plan['use']?></p>
    <div class="included"><?=icon('ok')?>Безлимитный интернет</div>
-   <?php if($tv): ?><div class="included"><?=icon('ok')?>193 ТВ-канала</div><?php endif ?>
    <div class="price"><b><?=number_format($plan['price'],0,',',' ')?> ₽</b> / мес</div>
    <button class="<?=$best?'primary':'outline'?>" data-order="<?=$id?>">Подключить</button>
   </article>
@@ -143,7 +140,7 @@ function addressForm(){ ?>
  <div><h2>Вопросы и ответы</h2><p>Нужна помощь? Позвоните нам</p><a class="call" href="tel:+78002225269"><?=icon('phone')?>8 800 222-52-69</a></div>
  <div class="faq">
  <details><summary>Сколько стоит подключение? <?=icon('plus')?></summary><p>Стоимость зависит от адреса и работ на участке. <button class="link" data-order>Оставьте заявку</button>, и мы рассчитаем стоимость до выезда мастера. В тарифах указана ежемесячная плата.</p></details>
- <details><summary>Как выбрать скорость интернета? <?=icon('plus')?></summary><p>Для одного человека и повседневных задач обычно хватает 50 Мбит/с. Если несколько человек одновременно смотрят видео и работают из дома, рассмотрите 100–150 Мбит/с. Для большой семьи с несколькими телевизорами подойдёт 200 Мбит/с.</p></details>
+ <details><summary>Как выбрать скорость интернета? <?=icon('plus')?></summary><p>Для почты, соцсетей и просмотра видео подойдёт тариф на <?=$plans['net1']['speed']?> Мбит/с. Если несколько человек одновременно работают из дома и смотрят фильмы, рассмотрите <?=$plans['net2']['speed']?>–<?=$plans['net3']['speed']?> Мбит/с. Для большой семьи с множеством устройств можно выбрать <?=$maxSpeed?> Мбит/с.</p></details>
  <details><summary>Что нужно для Wi-Fi в доме? <?=icon('plus')?></summary><p>Оптический кабель подключается к абонентскому терминалу. Для беспроводной сети понадобится роутер или терминал с Wi-Fi. Если у вас уже есть роутер, назовите его модель при звонке, и мы подскажем, подойдёт ли он.</p></details>
  <details id="payment"><summary>Как оплатить интернет? <?=icon('plus')?></summary><p>В приложении «СберБанк Онлайн» или банкомате СберБанка найдите ООО «ТольяттиОптикСтрой» по ИНН <strong>6324045228</strong>. Сверьте получателя, укажите лицевой счёт из договора и сумму. Платёж через банкомат поступит на следующий рабочий день.</p></details>
  <details><summary>Что делать, если пропал интернет? <?=icon('plus')?></summary><p>Проверьте питание роутера и оптического терминала. Перезагрузите их, не отсоединяя оптический кабель. Если связь не восстановилась, позвоните по номеру <a href="tel:+78002225269">8 800 222-52-69</a> и назовите адрес подключения.</p></details>
