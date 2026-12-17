@@ -38,12 +38,19 @@ const error = one('.error');
 const quick = one('.quick');
 let busy = false;
 
+fields.consent.addEventListener('invalid', () => {
+  fields.consent.setCustomValidity('Чтобы отправить заявку, подтвердите согласие на обработку персональных данных.');
+});
+fields.consent.addEventListener('change', () => fields.consent.setCustomValidity(''));
+
 function openOrder(plan = '', check = false) {
   if (busy) return;
   result.hidden = true;
   one('#entry').hidden = false;
   one('#order-title').textContent = check ? 'Проверка адреса' : 'Заявка на подключение';
   error.textContent = '';
+  fields.consent.checked = false;
+  fields.consent.setCustomValidity('');
   fields.plan.value = plan;
   if (quick.elements.address.value.trim()) fields.address.value = quick.elements.address.value.trim();
   modal.showModal();

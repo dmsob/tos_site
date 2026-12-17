@@ -147,9 +147,12 @@ dialog p{font-size:15px;margin:12px 0 17px}
 #lead label{display:block;font-size:14px;font-weight:700;margin:14px 0}
 #lead input:not([type=checkbox]),select{display:block;width:100%;border:1px solid #bdcce1;background:white;border-radius:10px;height:47px;padding-inline:12px;margin-top:5px;font-size:16px;font-weight:500}
 #lead .trap{display:none}
-#lead .agree{display:flex;font-size:13px;align-items:flex-start;font-weight:500;gap:9px}
-.agree input{width:19px;height:19px;accent-color:var(--blue);margin:2px 0;flex:none}
-.agree a{color:var(--link);text-decoration:underline}
+#lead .consent{background:#f3f8ff;border:1px solid #cfdef3;border-radius:12px;padding:0 12px 11px}
+#lead .agree{display:flex;align-items:flex-start;gap:10px;cursor:pointer;margin:0;padding:11px 0 6px;line-height:1.4}
+.agree input{width:22px;height:22px;accent-color:var(--blue);margin:0;flex:none;cursor:pointer}
+.consent-docs{display:flex;flex-wrap:wrap;gap:4px 14px;padding-left:32px;font-size:13px}
+.consent-docs a{color:var(--link);text-decoration:underline;text-underline-offset:3px}
+#lead .consent:has(input:user-invalid){border-color:#c23946;background:#fff6f7}
 .error{margin:10px 0;color:#b1132b;font-size:14px}
 dialog .primary{width:100%;min-height:50px}
 #result{text-align:center}

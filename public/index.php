@@ -26,8 +26,8 @@ function addressForm(){ ?>
 <link rel="preload" href="assets/manrope.ttf" as="font" crossorigin>
 <?php if (!$coverage): ?><link rel="preload" href="assets/house.webp" as="image">
 <?php endif ?>
-<link rel="stylesheet" href="style.css?v=5">
-<script src="app.js?v=5" defer></script>
+<link rel="stylesheet" href="style.css?v=7">
+<script src="app.js?v=7" defer></script>
 <?php if ($demo): ?><script src="demo.js?v=5" defer></script><?php endif ?>
 <?php if ($coverage): ?>
 <link rel="stylesheet" href="coverage/leaflet.css">
@@ -197,7 +197,16 @@ function addressForm(){ ?>
   <label>Тариф<select name="plan"><option value="">Нужна помощь с выбором</option>
   <?php foreach($plans as $id=>$plan): ?><option value="<?=$id?>" data-name="<?=$plan['name']?>" data-speed="<?=$plan['speed']?>" data-price="<?=$plan['price']?>"><?=$plan['name']?> · <?=$plan['speed']?> Мбит/с · <?=$plan['price']?> ₽</option><?php endforeach ?></select></label>
   <label class="trap" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
-  <label class="agree"><input name="consent" value="yes" type="checkbox" required><span>Даю <a href="assets/consent.pdf" target="_blank" rel="noopener">согласие на обработку персональных данных</a> и ознакомлен с <a href="assets/privacy.pdf" target="_blank" rel="noopener">политикой обработки данных</a></span></label>
+  <div class="consent">
+   <label class="agree">
+    <input name="consent" value="yes" type="checkbox" autocomplete="off" required>
+    <span>Даю согласие на обработку моих персональных данных</span>
+   </label>
+   <div class="consent-docs">
+    <a href="assets/consent.pdf" target="_blank" rel="noopener">Текст согласия</a>
+    <a href="assets/privacy.pdf" target="_blank" rel="noopener">Политика обработки данных</a>
+   </div>
+  </div>
   <div class="error" role="alert"></div>
   <button class="primary"><?=$demo?'Проверить форму':'Отправить заявку'?> <?=icon('arrow')?></button>
  </form>
