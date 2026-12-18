@@ -81,12 +81,13 @@ form.onsubmit = async e => {
       error.textContent = data.error || 'Заявка не принята. Попробуйте ещё раз или позвоните 8 800 222-52-69.';
       return;
     }
-    if (data.demo) form.dispatchEvent(new Event('demo-request'));
+    const hasInbox = data.demo && one('#requests');
+    if (hasInbox) form.dispatchEvent(new Event('demo-request'));
     one('#entry').hidden = true;
     result.hidden = false;
-    one('#result h2').textContent = data.demo ? 'Демо-заявка добавлена' : 'Заявка принята';
+    one('#result h2').textContent = data.demo ? (hasInbox ? 'Демо-заявка добавлена' : 'Форма заполнена верно') : 'Заявка принята';
     one('#result p').textContent = data.demo
-      ? 'Заявка добавлена в список демоверсии. Данные не отправлены оператору.'
+      ? (hasInbox ? 'Заявка добавлена в список демоверсии. Данные не отправлены оператору.' : 'Это проверка формы. Данные не сохранены и не отправлены оператору.')
       : 'Номер заявки — ' + data.id + '. Мы проверим адрес и перезвоним вам в рабочее время.';
     one('#result h2').focus();
     form.reset();

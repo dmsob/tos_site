@@ -15,5 +15,5 @@ function plans(): array {
     return $plans;
 }
 function demo(): bool {
-    return !is_file(__DIR__.'/config.php') || empty((require __DIR__.'/config.php')['live']);
+    return !is_file(__DIR__.'/config.php') || ((require __DIR__.'/config.php')['live'] ?? false) !== true;
 }

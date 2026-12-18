@@ -1,27 +1,66 @@
 <?php
 declare(strict_types=1);
-if (PHP_SAPI !== 'cli' || !is_file(__DIR__.'/config.php')) exit;
+if (PHP_SAPI !== 'cli') exit;
 require __DIR__.'/store.php';
 
+function failMax(string $message): never {
+    fwrite(STDERR, $message."\n");
+    exit(1);
+}
+
+function maxApi(string $token, string $route, ?string $text = null): ?array {
+    $http = [
+        'method'=>$text === null ? 'GET' : 'POST', 'timeout'=>10, 'follow_location'=>0,
+        'header'=>["Authorization: ".$token, 'Content-Type: application/json']
+    ];
+    if ($text !== null) $http['content'] = json_encode(['text'=>$text],JSON_UNESCAPED_UNICODE|JSON_THROW_ON_ERROR);
+    $options = stream_context_create(['http'=>$http]);
+    $response = @file_get_contents('https://platform-api2.max.ru/'.$route,false,$options);
+    $headers = function_exists('http_get_last_response_headers') ? http_get_last_response_headers() : ($http_response_header ?? []);
+    if ($response === false || !preg_match('~^HTTP/\S+ 200\b~',$headers[0] ?? '')) {
+        $status = preg_match('~^HTTP/\S+ (\d{3})~',$headers[0] ?? '',$m) ? 'HTTP '.$m[1] : 'нет ответа по HTTPS';
+        fwrite(STDERR,"MAX — $status. Проверьте доступ к API, сертификаты и настройки бота.\n");
+        return null;
+    }
+    $json = json_decode($response,true,512,JSON_BIGINT_AS_STRING);
+    return is_array($json) ? $json : null;
+}
+
 function sendMax(string $chat, string $token, string $text): bool {
-    $options = stream_context_create(['http'=>[
-        'method'=>'POST', 'timeout'=>8, 'follow_location'=>0,
-        'header'=>["Authorization: ".$token, 'Content-Type: application/json'],
-        'content'=>json_encode(['text'=>$text],JSON_UNESCAPED_UNICODE|JSON_THROW_ON_ERROR)
-    ]]);
-    $response = @file_get_contents('https://platform-api2.max.ru/messages?chat_id='.$chat,false,$options);
-    if ($response === false || !preg_match('~^HTTP/\S+ 200\b~',$http_response_header[0] ?? '')) return false;
-    $result = json_decode($response,true);
+    $result = maxApi($token, 'messages?chat_id='.$chat, $text);
     return !empty($result['message']['body']['mid']);
 }
 
+$mode = $argv[1] ?? '';
+if (!in_array($mode, ['', '--chat-id', '--test'], true)) failMax('Запуск: php max.php [--chat-id | --test]');
+if (!is_file(__DIR__.'/config.php')) failMax('Создайте config.php рядом с max.php.');
 $cfg = require __DIR__.'/config.php';
-if (empty($cfg['live']) || empty($cfg['max_enabled'])) exit;
-$chat = (string)($cfg['max_chat_id'] ?? '');
+if ($mode === '' && (($cfg['live'] ?? false) !== true || ($cfg['max_enabled'] ?? false) !== true)) exit;
 $token = $cfg['max_token'] ?? '';
-if (!preg_match('/^-?[1-9][0-9]{0,18}$/D',$chat) || !preg_match('/^[!-~]+$/D',$token)) {
-    fwrite(STDERR,"Проверьте настройки чата и токен MAX.\n");
-    exit(1);
+if (!preg_match('/^[!-~]+$/D',$token)) failMax('Проверьте max_token или переменную TOS_MAX_TOKEN.');
+if (!ini_get('allow_url_fopen')) failMax('Для MAX включите allow_url_fopen в PHP CLI.');
+
+if ($mode === '--chat-id') {
+    // One-time setup on a dedicated bot. Never acknowledge updates or display chat contents.
+    $data = maxApi($token, 'updates?timeout=0&types=bot_added');
+    if ($data === null) exit(1);
+    $found = false;
+    foreach ($data['updates'] ?? [] as $update) {
+        if (($update['update_type'] ?? '') !== 'bot_added') continue;
+        $id = (string)($update['chat_id'] ?? '');
+        if (preg_match('/^-?[1-9][0-9]{0,18}$/D',$id)) {
+            echo "chat_id = $id\n";
+            $found = true;
+        }
+    }
+    if (!$found) failMax('Событие bot_added не найдено. Добавьте отдельного бота в нужную группу и сразу повторите команду. Для бота с Webhook используйте ID из обработчика событий.');
+    exit;
+}
+$chat = (string)($cfg['max_chat_id'] ?? '');
+if (!preg_match('/^-?[1-9][0-9]{0,18}$/D',$chat)) failMax('Проверьте max_chat_id.');
+if ($mode === '--test') {
+    if (!sendMax($chat,$token,'Проверка уведомлений сайта ТольяттиОптикСтрой. Это тест, заявки нет.')) failMax('MAX не подтвердил тестовое сообщение.');
+    exit("MAX принял сообщение. Проверьте нужную группу.\n");
 }
 
 $db = db();

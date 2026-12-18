@@ -29,13 +29,26 @@ function sendLetter(array $cfg, string $title, string $body, ?array $request = n
     $m->send();
 }
 
-if (!is_file(__DIR__.'/config.php')) exit("Нет config.php. Демо-режим.\n");
-$cfg = settings();
-if (($argv[1] ?? '') === '--test') {
-    sendLetter($cfg, 'Проверка почты сайта', 'Проверочное письмо без данных абонента.');
-    exit("SMTP-сервер принял тестовое письмо.\n");
+$mode = $argv[1] ?? '';
+if (!in_array($mode, ['', '--test'], true)) {
+    fwrite(STDERR,"Запуск: php mailer.php [--test]\n");
+    exit(1);
 }
-if (!$cfg['live']) exit("Демо-режим.\n");
+if (!is_file(__DIR__.'/config.php')) {
+    fwrite(STDERR,"Создайте config.php рядом с mailer.php.\n");
+    exit(1);
+}
+try {
+    $cfg = settings();
+    if ($mode === '--test') {
+        sendLetter($cfg, 'Проверка почты сайта', 'Проверочное письмо без данных абонента.');
+        exit("SMTP-сервер принял тестовое письмо.\n");
+    }
+} catch (Throwable $e) {
+    fwrite(STDERR,"Проверьте настройки SMTP, адреса, доступ к серверу и пароль приложения.\n");
+    exit(1);
+}
+if (($cfg['live'] ?? false) !== true) exit;
 $db = db();
 $lock = fopen(__DIR__.'/private/mailer.lock','c');
 if (!flock($lock, LOCK_EX|LOCK_NB)) exit;

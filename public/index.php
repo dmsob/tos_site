@@ -2,10 +2,15 @@
 require __DIR__.'/../plans.php';
 require __DIR__.'/../icons.php';
 $demo = demo();
-$story = $demo && ($_GET['v'] ?? '') === 'e';
-$gigabit = $story || ($demo && ($_GET['v'] ?? '') === 'd');
-$night = $gigabit || ($_GET['v'] ?? 'a') === 'b';
-$coverage = $demo && ($_GET['v'] ?? '') === 'c';
+// The hosting archive contains only variant Д. Other layouts belong to previews.
+$preview = $demo && is_file(__DIR__.'/../demo.php');
+$offline = $demo && !$preview;
+$variant = $preview ? ($_GET['v'] ?? 'e') : 'e';
+$story = $variant === 'e';
+$tools = $preview && !$story;
+$gigabit = $story || $variant === 'd';
+$night = $gigabit || $variant === 'b';
+$coverage = $variant === 'c';
 $plans = plans();
 $speeds = array_column($plans, 'speed');
 $maxSpeed = max($speeds);
@@ -30,8 +35,8 @@ function brand(bool $demo) { ?>
 <?php endif ?>
 <?php if ($story): ?><link rel="stylesheet" href="story/story.css">
 <?php endif ?>
-<script src="app.js?v=10" defer></script>
-<?php if ($demo): ?><script src="demo.js?v=<?=$gigabit ? 12 : 11?>" defer></script><?php endif ?>
+<script src="app.js?v=<?=$story?14:10?>" defer></script>
+<?php if ($tools): ?><script src="demo.js?v=<?=$gigabit ? 12 : 11?>" defer></script><?php endif ?>
 <?php if ($coverage): ?>
 <link rel="stylesheet" href="coverage/leaflet.css">
 <link rel="stylesheet" href="coverage/block.css?v=10">
@@ -58,7 +63,7 @@ function brand(bool $demo) { ?>
 </svg>
 <header>
  <div class="wrap bar">
- <?php brand($demo) ?>
+ <?php brand($tools) ?>
  <nav id="nav"><?php if ($coverage): ?><a href="#coverage" class="active-area">Покрытие</a><?php endif ?><a href="#plans">Тарифы</a><a href="#steps">Подключение</a><?php if (!$coverage): ?><a href="#fiber">Почему оптика</a><?php endif ?><a href="#reviews">Отзывы</a><a href="#payment">Оплата</a><a href="#help">Поддержка</a><a href="#contacts">Контакты</a></nav>
  <a class="call" href="tel:+78002225269" aria-label="Позвонить 8 800 222-52-69"><?=icon('phone')?><span>8 800 222-52-69</span></a>
  <button class="outline" data-order>Оставить заявку</button>
@@ -186,7 +191,7 @@ function brand(bool $demo) { ?>
 </main>
 <footer><div class="wrap">
  <div class="foot-row">
-  <?php brand($demo) ?>
+  <?php brand($tools) ?>
   <div class="docs" id="licenses">
    <a class="registry" href="https://rkn.gov.ru/activity/connection/register/license/p20000/?id=%D0%9B030-00114-77%2F00070385" target="_blank" rel="noopener noreferrer">
     <span>Лицензия № Л030-00114-77/00070385</span>
@@ -195,19 +200,23 @@ function brand(bool $demo) { ?>
   </div>
   <button class="outline" data-order>Оставить заявку</button>
  </div>
- <?php if ($demo) require __DIR__.'/../demo.php'; ?>
+ <?php if ($tools) require __DIR__.'/../demo.php'; ?>
  <div class="foot-row"><span>© <?=date('Y')?> ООО «ТольяттиОптикСтрой» · ИНН 6324045228</span><a href="assets/privacy.pdf" target="_blank" rel="noopener">Политика обработки персональных данных</a></div>
 </div></footer>
 <dialog id="order" aria-labelledby="order-title">
  <button class="close" type="button" aria-label="Закрыть"><?=icon('close')?></button>
  <div id="entry">
  <h2 id="order-title">Заявка на подключение</h2>
+<?php if ($offline): ?>
+ <div class="phone-only"><p>Сейчас заявки принимаем по телефону. <a class="link" href="tel:+78002225269">8 800 222-52-69</a></p></div>
+<?php else: ?>
  <p>Проверим адрес и позвоним вам, чтобы обсудить стоимость и сроки подключения.</p>
 <?php if ($gigabit): ?>
  <p class="gigabit-note">Уточним, доступна ли скорость до&nbsp;1000&nbsp;Мбит/с по вашему адресу. Стоимость согласуем по телефону.</p>
 <?php endif ?>
- <?php if($demo): ?><div class="demo">Демо-режим. Введите тестовые данные. Заявка останется в этой вкладке. Оператор её не получит.</div><?php endif ?>
- <form id="lead" action="request.php" method="post">
+ <?php if($preview): ?><div class="demo">Демо-режим. Введите тестовые данные. <?=$tools?'Заявка останется в этой вкладке. Оператор её не получит.':'Форма только проверяет заполнение. Заявка не отправляется.'?></div><?php endif ?>
+<?php endif ?>
+ <form id="lead" action="request.php" method="post"<?=$offline?' hidden':''?>>
   <label>Имя <span class="optional">(необязательно)</span><input name="client" maxlength="60" autocomplete="given-name" placeholder="Как к вам обращаться"></label>
   <label>Адрес подключения<input name="address" required minlength="3" maxlength="160" autocomplete="street-address" placeholder="Улица и номер дома"></label>
   <label>Телефон<input name="phone" type="tel" autocomplete="tel" maxlength="25" required placeholder="+7 (___) ___-__-__"></label>
@@ -230,8 +239,8 @@ function brand(bool $demo) { ?>
   <button class="primary"><?=$demo?'Проверить форму':'Отправить заявку'?> <?=icon('arrow')?></button>
  </form>
  </div>
- <div id="result" hidden><div class="step-icon"><?=icon('ok')?></div><h2 tabindex="-1"></h2><p></p><button class="primary" type="button">Закрыть</button><?php if ($demo): ?><button class="link" data-dialog="requests" type="button">Открыть демо-заявки <?=icon('arrow')?></button><?php endif ?></div>
+ <div id="result" hidden><div class="step-icon"><?=icon('ok')?></div><h2 tabindex="-1"></h2><p></p><button class="primary" type="button">Закрыть</button><?php if ($tools): ?><button class="link" data-dialog="requests" type="button">Открыть демо-заявки <?=icon('arrow')?></button><?php endif ?></div>
 </dialog>
-<?php if ($demo) require __DIR__.'/../demo-dialogs.php'; ?>
+<?php if ($tools) require __DIR__.'/../demo-dialogs.php'; ?>
 </body>
 </html>

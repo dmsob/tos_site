@@ -6,7 +6,7 @@ function settings(): array {
     if (!filter_var($config['recipient'], FILTER_VALIDATE_EMAIL) ||
         !filter_var($config['from'], FILTER_VALIDATE_EMAIL) ||
         !$config['user'] || !$config['password'] || !$config['host'] ||
-        !in_array($config['tls'], ['ssl','tls'], true) || !$config['port']) {
+        !in_array($config['tls'], ['ssl','tls'], true) || (int)$config['port'] < 1 || (int)$config['port'] > 65535) {
         throw new RuntimeException('Заполните настройки SMTP в config.php');
     }
     return $config;
@@ -23,6 +23,7 @@ function db(): PDO {
         PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
         PDO::ATTR_TIMEOUT => 5
     ]);
+    $db->exec('PRAGMA busy_timeout=5000');
     $db->exec('PRAGMA secure_delete=ON');
     $db->exec('PRAGMA foreign_keys=ON');
     $db->exec('CREATE TABLE IF NOT EXISTS requests (
@@ -45,7 +46,7 @@ function db(): PDO {
     return $db;
 }
 
-function saveRequest(string $phone, string $address, string $plan, string $client, ?array $tariff): int {
+function saveRequest(string $phone, string $address, string $plan, string $client, ?array $tariff, string $consentFile): int {
     $cfg = settings();
     $db = db();
     $time = time();
@@ -66,14 +67,14 @@ function saveRequest(string $phone, string $address, string $plan, string $clien
                 return 0;
             }
             $db->prepare('INSERT INTO limits_ip VALUES (?,?)')->execute([$token,$time]);
-            $hash = hash_file('sha256', __DIR__.'/public/assets/consent.pdf');
+            $hash = hash_file('sha256', $consentFile);
             if (!$hash) throw new RuntimeException('Нет документа согласия');
             $q = $db->prepare('INSERT INTO requests(created,phone,address,plan,consent_hash) VALUES (?,?,?,?,?)');
             $q->execute([$time,$phone,$address,$plan,$hash]);
             $id = $db->lastInsertId();
             $db->prepare('INSERT INTO request_details(id,client,tariff,speed,price) VALUES (?,?,?,?,?)')
                ->execute([$id,$client,$tariff['name'] ?? $plan,$tariff['speed'] ?? null,$tariff['price'] ?? null]);
-            if (!empty($cfg['max_enabled'])) {
+            if (($cfg['max_enabled'] ?? false) === true) {
                 $db->prepare('INSERT INTO max_queue(id) VALUES (?)')->execute([$id]);
             }
         }
