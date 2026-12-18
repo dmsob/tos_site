@@ -6,7 +6,7 @@ root = Path(__file__).resolve().parent
 package = root / 'dist/tos-hosting.zip'
 package.parent.mkdir(exist_ok=True)
 files = {
-    '': 'HOSTING.md config.example.php plans.php icons.php reviews.php store.php mailer.php max.php billing.php check.php inbox.pq',
+    '': 'HOSTING.md config.example.php plans.php icons.php reviews.php store.php json-store.php sqlite-store.php mailer.php max.php billing.php check.php inbox.pq',
     'lib': 'LICENSE Exception.php PHPMailer.php SMTP.php',
     'public': 'index.php request.php app.js style.css',
     'public/assets': 'consent.pdf privacy.pdf office.svg house.webp bird.svg tos.png manrope.ttf OFL.txt',

@@ -6,6 +6,8 @@
 
 [Скачать готовый архив](https://github.com/dmsob/tos_site/raw/refs/heads/main/dist/tos-hosting.zip) · [Размещение, почта, MAX и контроль заявок](HOSTING.md)
 
+Для новой установки SQLite не нужен. Заявки и состояния отправки хранятся в `private/requests.json` вне публичной папки. Существующая `private/requests.sqlite` сохраняет приоритет при обновлении без конвертации.
+
 После правок выполните `python3 build-hosting.py` в корне репозитория. Скрипт собирает `dist/tos-hosting.zip` по списку файлов без ключей, пользовательских настроек, данных заявок и инструментов демонстрации. До включения приёма заявок на хостинге сайт предлагает звонок.
 
 ## Как посмотреть
@@ -57,7 +59,7 @@
 ## Комплект
 
 - public/index.php, style.css, app.js, assets/ — страница, стили, сценарии, локальные изображения и документы.
-- public/request.php, store.php, mailer.php, billing.php, max.php — приём заявок, хранилище, письма с CSV и уведомления.
+- public/request.php, store.php, json-store.php, sqlite-store.php, mailer.php, billing.php, max.php — приём заявок, хранилище, письма с CSV и уведомления.
 - inbox.pq — запрос для Excel.
 - demo.php, demo-dialogs.php, public/demo.js — инструменты демонстрации.
 - lib/ — PHPMailer 7.5.0, лицензия в lib/LICENSE.

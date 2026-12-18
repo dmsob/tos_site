@@ -63,30 +63,16 @@ if ($mode === '--test') {
     exit("MAX принял сообщение. Проверьте нужную группу.\n");
 }
 
-$db = db();
+$store = requests();
 $lock = fopen(__DIR__.'/private/max.lock','c');
 if (!flock($lock,LOCK_EX|LOCK_NB)) exit;
-$now = time();
-$stmt = $db->prepare('SELECT q.id, q.attempts FROM max_queue q JOIN requests r ON r.id=q.id
-                      WHERE q.next_try<=? AND r.created>? ORDER BY q.id LIMIT 20');
-$stmt->execute([$now,$now-30*86400]);
-$batch = $stmt->fetchAll();
+$batch = $store->pending('max', time());
 if (!$batch) exit;
 
 // Only request numbers leave the server. Send one message per cron run.
 $text = count($batch) === 1 ? 'Новая заявка на подключение №' : 'Новые заявки на подключение №';
 $ok = sendMax($chat,$token,$text.implode(', №',array_column($batch,'id')));
-$db->beginTransaction();
-foreach ($batch as $row) {
-    if ($ok) {
-        $db->prepare('DELETE FROM max_queue WHERE id=?')->execute([$row['id']]);
-    } else {
-        $delay = min(3600,60*2**min((int)$row['attempts'],6));
-        $db->prepare('UPDATE max_queue SET attempts=attempts+1, next_try=? WHERE id=?')
-           ->execute([time()+$delay,$row['id']]);
-    }
-}
-$db->commit();
+$store->finish('max', $batch, $ok);
 if (!$ok) {
     fwrite(STDERR,"MAX не подтвердил отправку. Запланирован повтор.\n");
     exit(1);

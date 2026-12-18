@@ -10,7 +10,7 @@ function checkSite(bool $ok, string $description): void {
     echo ($ok ? '[OK] ' : '[!] ').$description."\n";
 }
 checkSite(PHP_VERSION_ID >= 80200, 'PHP CLI '.PHP_VERSION.' (нужен PHP 8.2 или новее)');
-foreach (['openssl','pdo_sqlite'] as $module) checkSite(extension_loaded($module), $module);
+checkSite(extension_loaded('openssl'), 'openssl');
 $hasConfig = is_file(__DIR__.'/config.php');
 checkSite($hasConfig, 'config.php');
 if ($hasConfig) {
@@ -29,13 +29,14 @@ if ($hasConfig) {
     } else echo "Уведомления MAX выключены\n";
 }
 try {
-    $db = db();
-    $db->exec('BEGIN IMMEDIATE');
-    $db->exec('ROLLBACK');
-    checkSite(true,'Доступ к SQLite из PHP CLI');
-    foreach (['Почта'=>'requests WHERE sent IS NULL','MAX'=>'max_queue'] as $name=>$source) {
-        $stats = $db->query("SELECT COUNT(*) AS total, COUNT(CASE WHEN attempts>0 THEN 1 END) AS retries FROM $source")->fetch();
+    $store = requests();
+    $statsByChannel = $store->stats();
+    $format = $store instanceof JsonRequests ? 'JSON (private/requests.json)' : 'SQLite (private/requests.sqlite)';
+    checkSite(true,'Хранилище заявок — '.$format);
+    foreach ($statsByChannel as $name=>$stats) {
         echo "$name — ожидают отправки: {$stats['total']}, из них с повторами: {$stats['retries']}\n";
     }
-} catch (Throwable $e) { checkSite(false, 'Проверьте pdo_sqlite и права на каталог private'); }
+} catch (Throwable $e) {
+    checkSite(false, 'Проверьте права на private и целостность хранилища. '.$e->getMessage());
+}
 exit($errors ? 1 : 0);

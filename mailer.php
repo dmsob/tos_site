@@ -49,19 +49,12 @@ try {
     exit(1);
 }
 if (($cfg['live'] ?? false) !== true) exit;
-$db = db();
+$store = requests();
 $lock = fopen(__DIR__.'/private/mailer.lock','c');
 if (!flock($lock, LOCK_EX|LOCK_NB)) exit;
-$now = time();
-$db->prepare('DELETE FROM requests WHERE created <= ?')->execute([$now-30*86400]);
-$db->prepare('DELETE FROM limits_ip WHERE created < ?')->execute([$now-600]);
-$stmt = $db->prepare('SELECT r.*, d.client, d.tariff, d.speed, d.price
-    FROM requests r LEFT JOIN request_details d ON d.id=r.id
-    WHERE r.sent IS NULL AND r.next_try<=? ORDER BY r.id LIMIT 20');
-$stmt->execute([$now]);
 $failed = false;
 date_default_timezone_set('Europe/Samara');
-foreach ($stmt->fetchAll() as $row) {
+foreach ($store->pending('mail', time()) as $row) {
     $id = $row['id'];
     $body = "Дата (Тольятти): ".date('d.m.Y H:i',$row['created'])."\n".
             ($row['client'] ? "Имя: ".$row['client']."\n" : '').
@@ -69,12 +62,13 @@ foreach ($stmt->fetchAll() as $row) {
             "Согласие на обработку данных получено.";
     try {
         sendLetter($cfg,"Заявка №$id на подключение",$body,$row);
-        $db->prepare('UPDATE requests SET sent=? WHERE id=?')->execute([time(),$id]);
+        $ok = true;
     } catch (Throwable $e) {
         $failed = true;
-        $delay = min(3600,60*2**min((int)$row['attempts'],6));
-        $db->prepare('UPDATE requests SET attempts=attempts+1,next_try=? WHERE id=?')->execute([time()+$delay,$id]);
+        $ok = false;
+        $delay = retryDelay($row['attempts']);
         fwrite(STDERR,"Заявка №$id не доставлена. Повтор через $delay сек. Проверьте SMTP.\n");
     }
+    $store->finish('mail', [$row], $ok);
 }
 exit($failed ? 1 : 0);
